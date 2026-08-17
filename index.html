@@ -1,1092 +1,527 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>The Tomatoes Will Not Wait</title>
-<meta name="description" content="Who has shaped food systems in Tanzania across decades of policy change, and who has been excluded from doing so? An interactive documentary essay by Hyago.">
-<meta name="author" content="Hyago">
-<meta name="theme-color" content="#1F483A">
-<meta property="og:title" content="The Tomatoes Will Not Wait">
-<meta property="og:description" content="Food, land, labour, and the conditions that shape what becomes possible.">
-<meta property="og:type" content="article">
-<link rel="stylesheet" href="styles.css">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='11' fill='%23B94A3A'/><path d='M16 8c-3 0-5-2-5-2s3-1 5 1c2-2 5-1 5-1s-2 2-5 2z' fill='%231F483A'/></svg>">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="description" content="The Tomatoes Will Not Wait. An interactive field essay by Hyago about food systems, land, labour and power in Tanzania, with a comparative field window into northern Uganda." />
+  <title>The Tomatoes Will Not Wait</title>
+  <link rel="preload" as="image" href="assets/images/hero_grass.webp" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='18' r='11' fill='%23b94a3a'/><path d='M16 8c-3 0-5-2-5-2s3-1 5 1c2-2 5-1 5-1s-2 2-5 2z' fill='%231f483a'/></svg>" />
 </head>
 <body>
-<a class="skip" href="#question">Skip to the argument</a>
+  <a class="skip" href="#story">Skip to story</a>
 
-<!-- ══════════════════════════════ SOUND GATE ══════════════════════════════ -->
-<div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title" hidden>
-  <p class="eyebrow eyebrow--light">An interactive documentary essay</p>
-  <h1 class="gate__title" id="gate-title">The Tomatoes Will Not Wait</h1>
-  <div class="gate__choices">
-    <button class="gate__btn" id="gate-sound" type="button">Enter with sound</button>
-    <button class="gate__btn" id="gate-silent" type="button">Enter without sound</button>
-  </div>
-  <p class="gate__note">Sound is a soundtrack, not narration. Nothing here depends on hearing it, and it can be switched off at any point.</p>
-</div>
-
-<div class="progress" id="progress" role="presentation"></div>
-
-<!-- ══════════════════════════════ NAV ══════════════════════════════ -->
-<nav class="nav" id="nav" aria-label="Sections">
-  <span class="nav__mark">The Tomatoes Will Not Wait</span>
-  <ul class="nav__links">
-    <li><a href="#question">Story</a></li>
-    <li><a href="#map">Map</a></li>
-    <li><a href="#field">Field notes</a></li>
-    <li><a href="#methods">Methods</a></li>
-    <li><a href="#sources">Sources</a></li>
-  </ul>
-</nav>
-
-<button class="sound" id="sound" type="button" data-state="muted" aria-pressed="false">
-  <span class="sound__bars" aria-hidden="true"><i></i><i></i><i></i></span>
-  <span id="sound-label">Sound off</span>
-</button>
-
-<main id="main">
-
-<!-- ══════════════════════════════ HERO ══════════════════════════════ -->
-<header class="hero" id="top">
-  <div class="hero__media media media--fill media--plain" data-asset="hero-grass">
-    <div class="plate" style="background:linear-gradient(155deg,#5A6B52,#2E4436)">
-      <span class="plate__tag">Opening frame</span>
-      <p class="plate__line">Somebody lying in the grass, before any of this was a question.</p>
-      <p class="plate__foot"></p>
-    </div>
-  </div>
-  <div class="hero__grid">
-    <h1 class="hero__title">
-      <span class="l1">The</span>
-      <span class="l2">Tomatoes</span>
-      <span class="l3">Will Not Wait.</span>
-    </h1>
-    <div class="hero__meta">
-      <p class="hero__sub">Food, land, labour, and the conditions that shape what becomes possible.</p>
-      <p class="hero__by">By Hyago</p>
-      <p class="hero__annot">Tanzania is the case. Northern Uganda is a window that keeps complicating it.</p>
-    </div>
-  </div>
-  <div class="hero__scroll" aria-hidden="true"><span>Scroll to begin</span><i></i></div>
-</header>
-
-<!-- ══════════════════════════════ ATMOSPHERE ══════════════════════════════ -->
-<section class="frame granite" aria-label="Opening">
-  <div class="wrap wrap--narrow stack-lg">
-    <p class="huge rv">I went to look at food.</p>
-    <p class="huge rv rv-d2">It took most of the trip to work out what I was actually looking at.</p>
-  </div>
-</section>
-
-<!-- ══════════════════════════════ FILM ══════════════════════════════ -->
-<section class="frame film" id="film" aria-labelledby="film-h">
-  <div class="wrap">
-    <p class="eyebrow rv">A film by Hyago</p>
-    <h2 class="big rv rv-d1" id="film-h" style="max-width:20ch;margin-bottom:2rem">Before the analysis, the experience of being there.</h2>
-    <div class="film__player rv rv-d2" id="film-player">
-      <div class="film__card">
-        <p class="t">A film by Hyago</p>
-        <p class="s">Field recordings &middot; Tanzania and northern Uganda</p>
+  <!-- ENTRY GATE. Hidden until JS confirms it can also be dismissed. -->
+  <div class="entry-gate" id="entryGate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden>
+    <div class="gate-inner">
+      <p class="eyebrow">A field essay by Hyago</p>
+      <p class="gate-title" id="gateTitle">The Tomatoes<br>Will Not Wait.</p>
+      <p class="gate-copy">Food, land, labour, and the conditions that shape what becomes possible.</p>
+      <div class="gate-actions">
+        <button class="btn btn-primary" id="enterSound" type="button">Enter with sound</button>
+        <button class="btn btn-ghost" id="enterSilent" type="button">Enter without sound</button>
       </div>
+      <p class="micro">Music begins only after you choose. Nothing here depends on hearing it.</p>
     </div>
-    <div class="film__meta rv rv-d2">
-      <p class="small muted" style="max-width:44ch;margin:0">The film carries the voice and the texture. Everything after it slows down and takes the same material apart.</p>
-      <p class="small muted" style="margin:0">Captions available &middot; Sound optional</p>
-    </div>
-    <details class="film__transcript rv" id="film-transcript" hidden>
-      <summary>Transcript</summary>
-      <div id="film-transcript-body" class="small"></div>
-    </details>
   </div>
-</section>
 
-<section class="frame frame--tight pearlbg" aria-label="Transition">
-  <div class="wrap"><p class="huge rv">Now slow it down.</p></div>
-</section>
+  <header class="site-nav" id="siteNav">
+    <a class="mark" href="#top" aria-label="Back to the beginning">H.</a>
+    <nav aria-label="Main navigation">
+      <a href="#story">Story</a>
+      <a href="#coffee">Coffee</a>
+      <a href="#fieldnotes">Field notes</a>
+      <a href="#methods">Methods</a>
+      <a href="#sources">Sources</a>
+    </nav>
+    <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" hidden>sound off</button>
+  </header>
 
-<!-- ══════════════════════════════ THE QUESTION ══════════════════════════════ -->
-<section class="frame" id="question" aria-labelledby="q-h">
-  <div class="wrap stack-lg">
-    <div>
-      <p class="eyebrow rv">The question</p>
-      <h2 class="huge rv rv-d1" id="q-h" style="max-width:17ch">Who has shaped food systems in Tanzania across decades of policy change &mdash; and who has been excluded from doing so?</h2>
-    </div>
-    <div class="cols cols--2">
-      <div class="rv">
-        <p class="body">Power in food systems is relational. It is not a substance somebody owns. It shows up in what one actor can do <em class="term">in relation to</em> another, and it changes when the relationship changes.</p>
-        <p class="body">So this project does not start by measuring power. It starts by asking a smaller, more practical question, over and over, in different places.</p>
-      </div>
-      <div class="rv rv-d2">
-        <div class="relation">
-          <p class="relation__q">Always first</p>
-          <p class="relation__pair">What relationship are we looking at?</p>
+  <main id="top">
+
+    <!-- ═══════════ HERO. Type lives only in the grass above and below the body. ═══════════ -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <img class="hero-photo" src="assets/images/hero_grass.webp" alt="Hyago lying on green grass with his arms outstretched, wearing headphones." />
+      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-frame">
+        <div class="hero-top">
+          <p class="eyebrow light">Tanzania, with a comparative field window in northern Uganda</p>
+          <h1 id="heroTitle">The<br>Tomatoes<br>Will Not Wait.</h1>
         </div>
-        <p class="body small">Producer and buyer. Farm owner and worker. Pastoralist and village institution. Woman and household. Collective and funder. Seller and the trader upstream of them. Change the pair and the answer changes.</p>
+        <div class="hero-hold" aria-hidden="true"></div>
+        <div class="hero-bottom">
+          <p class="hero-sub">Food, land, labour, and the conditions that shape what becomes possible.</p>
+          <p class="byline">by Hyago</p>
+        </div>
       </div>
-    </div>
-    <div class="rv">
-      <p class="eyebrow">Only then, four questions</p>
-      <ul class="dxq" style="margin-top:0">
-        <li>Who can wait?</li><li>Who can move?</li><li>Who can refuse?</li><li>Who sets the conditions?</li>
-      </ul>
-      <p class="body small muted" style="margin-top:1.2rem">These are not four kinds of power, and they are not a framework to be filled in. They are four questions asked of a specific relationship. In most scenes only one or two of them are doing any work. The rest go quiet, and this site lets them go quiet.</p>
-    </div>
-    <div class="cols cols--2 rv">
+      <a class="scroll-cue" href="#film"><span>scroll to begin</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <!-- ═══════════ FILM ═══════════ -->
+    <section class="film-section" id="film" data-tr="dissolve">
+      <div class="film-copy">
+        <p class="eyebrow">The field, first</p>
+        <h2>Before I slow the system down,<br><em>watch the trip move.</em></h2>
+        <p class="lede">This short film uses my own voice recordings and a small selection of the real photos and video from the field.</p>
+        <p class="lede">The film is the journey. Everything below it is the investigation.</p>
+      </div>
+      <div class="film-frame">
+        <video id="fieldFilm" controls playsinline preload="metadata" poster="assets/posters/field_film.jpg">
+          <source src="assets/video/field_film.mp4" type="video/mp4" />
+          Your browser does not support HTML video.
+        </video>
+        <div class="film-label"><span>A film by Hyago</span><span>04:06</span></div>
+      </div>
+      <a class="continue" href="#story">Now slow it down</a>
+    </section>
+
+    <!-- ═══════════ HOW TO READ ═══════════ -->
+    <section class="method-flash" id="story" data-tr="cut">
       <div>
-        <p class="eyebrow">Underneath the questions</p>
-        <p class="body">Whether an actor can wait or move or refuse depends on <em class="term">position</em>: land, labour relation, cash, assets, finance, storage, a vehicle, an organisation, information, legal recognition, scale, processing capacity.</p>
+        <p class="eyebrow">How to read this</p>
+        <h2>These scenes are <em>windows</em>, not a national sample.</h2>
+        <p>Field encounters generate and test questions. Claims about wider systems come from external research and official sources, with the limits stated. They do not come from how often something appeared on my itinerary.</p>
       </div>
-      <div>
-        <p class="eyebrow">Underneath position</p>
-        <p class="body">And position has a <em class="term">history</em>: policy, law, infrastructure, conflict, displacement, dispossession, investment, institutional reform, market structure. None of it arrived by accident.</p>
+      <div class="evidence-legend" aria-label="Evidence types">
+        <span>● observed</span><span>◐ told to me</span><span>↗ external evidence</span><span>≈ synthesis</span><span>? unknown</span>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ══════════════════════════════ 1 · ACCESS ══════════════════════════════ -->
-<section class="frame dark" aria-labelledby="a-h">
-  <div class="wrap">
-    <p class="eyebrow rv">Struggle one &middot; Access</p>
-    <h2 class="huge rv rv-d1" id="a-h" style="max-width:16ch">Food can be everywhere. So why can access still be difficult?</h2>
-  </div>
-</section>
-
-<section class="frame" aria-label="Access, the scene">
-  <div class="wrap">
-    <div class="cols cols--wide-right cols--align-end">
-      <div class="rv">
-        <figure>
-          <div class="media media--tall" data-asset="plate">
-            <div class="plate">
-              <span class="plate__tag">Dar es Salaam</span>
-              <p class="plate__line">A plate arrives before any of the questions do.</p>
-              <p class="plate__foot"></p>
-            </div>
-          </div>
-          <figcaption data-caption="plate"></figcaption>
-        </figure>
+    <!-- ═══════════ 01 ACCESS ═══════════ -->
+    <section class="chapter access" id="access">
+      <div class="chapter-title" data-tr="note">
+        <p class="chapter-num">01 / Access</p>
+        <h2>Food was everywhere.<br><em>So why was I still looking for the “real” place to buy it?</em></h2>
       </div>
-      <div class="stack rv rv-d2">
-        <span class="status">Observed</span>
-        <p class="big">Food was everywhere. Small shops, street sellers, market stalls, a plate cooked in a kitchen a few doors down.</p>
-        <p class="body">And I kept looking for the supermarket. Not because I needed one. Because some part of me was treating it as the place where a food system becomes real, and everything else as the thing that happens while a country waits for one.<button class="cite" data-claim="c01">01</button></p>
-        <p class="body">That was the first thing I had wrong. I was reading a distributed system as an incomplete one.</p>
+
+      <div class="plate-stage" data-tr="still">
+        <img src="assets/images/plate.webp" alt="A field meal on a plate." loading="lazy" />
+        <div class="plate-copy">
+          <p class="display-line">FOOD LOOKS SIMPLE<br>AT THE END.</p>
+          <p class="small-note">A plate hides distance, labour, transport, credit, timing, and how much cash a household has today.</p>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="frame frame--tight pearlbg" aria-label="Reading: Wegerif">
-  <div class="wrap">
-    <div class="reading rv">
-      <p class="reading__who">Reading &middot; Wegerif</p>
-      <p class="reading__line">The parts need each other.</p>
-      <p class="reading__does">Read this way, the many small points of sale stop being fragments of a missing system and become the system: producers, transporters, wholesalers, market traders, street sellers and shopkeepers holding together a supply that reaches an entire city.<button class="cite" data-claim="c02">02</button></p>
-      <p class="reading__note">Editorial compression of the argument, not a quotation.</p>
-    </div>
-  </div>
-</section>
-
-<section class="frame granite" aria-label="What decentralisation does">
-  <div class="wrap stack-lg">
-    <div class="rv">
-      <p class="eyebrow">What the small shop actually does</p>
-      <ul class="words words--mixed" data-words>
-        <li>Small quantities</li><li>Credit</li><li>Proximity</li><li>Today's cash</li><li>Known face</li>
-      </ul>
-    </div>
-    <div class="cols cols--2 rv">
-      <p class="body">Buying a cup of rice rather than a sack is not a smaller version of the same transaction. It is what makes the transaction possible at all when money arrives daily rather than monthly. Distance costs money. Being known can be a line of credit.</p>
-      <p class="body"><em class="term">Availability is not access.</em> Food can be physically present and still out of reach, and the thing standing between the two is often liquidity, distance and the size of the unit you are allowed to buy.<button class="cite" data-claim="c01">01</button></p>
-    </div>
-  </div>
-</section>
-
-<section class="frame frame--tight pearlbg" aria-label="Reading: Smit">
-  <div class="wrap">
-    <div class="reading rv">
-      <p class="reading__who">Reading &middot; Smit</p>
-      <p class="reading__line">It is not simply formal versus informal.</p>
-      <p class="reading__does">Which is a warning aimed directly at the sentence I was about to write.<button class="cite" data-claim="c03">03</button></p>
-      <p class="reading__note">Editorial compression of the argument, not a quotation.</p>
-    </div>
-  </div>
-</section>
-
-<section class="frame dark" aria-label="Refusing the romance">
-  <div class="wrap stack-lg">
-    <h2 class="big rv" style="max-width:22ch">So the correction is not: supermarket bad, street good.</h2>
-    <div class="cols cols--2 rv rv-d1">
-      <p class="body">Cheap and close for the person buying can sit on top of very long hours, unpaid family labour, thin returns and infrastructure that never arrives, for the person selling. Both things are true at once and the site is not going to resolve them into a preference.<button class="cite" data-claim="c04">04</button></p>
-      <div>
-        <span class="status status--unknown">Limit</span>
-        <p class="body small" style="margin-top:.8rem">One person's route through one city is not a description of that city's food economy, and certainly not of the country's. What this scene produces is a question worth carrying forward, not a finding.</p>
+      <div class="journal-scene split" data-tr="page">
+        <div class="photo-stack">
+          <img src="assets/images/supermarket.webp" alt="Coffee products on a supermarket shelf in Dar es Salaam." loading="lazy" />
+          <img class="float-photo" src="assets/images/coffee_bag.webp" alt="Packaged coffee product on a supermarket shelf." loading="lazy" />
+        </div>
+        <div class="journal-copy">
+          <p class="label observed">Field journal · May 14</p>
+          <h3>I kept looking for the <em>real</em> supermarket.</h3>
+          <p>I had already walked past shops, stalls and street sellers. I was still expecting to find the place where people did their actual grocery shopping.</p>
+          <p>The supermarket felt legible to me: everything in one building, packaged, priced, visible.</p>
+          <p class="first-person">I had spent days seeing food everywhere, and I was still treating those places as if they were incomplete.</p>
+          <button class="source" data-source="S15" type="button">field source</button>
+        </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<!-- ══════════════════════════════ 2 · MOVEMENT ══════════════════════════════ -->
-<section class="frame granite" aria-labelledby="m-h">
-  <div class="wrap">
-    <p class="eyebrow rv">Struggle two &middot; Movement</p>
-    <h2 class="huge rv rv-d1" id="m-h" style="max-width:14ch">You can say no.</h2>
-    <p class="huge rv rv-d3 tom" style="max-width:14ch">But can you wait?</p>
-  </div>
-</section>
-
-<section class="frame" aria-label="The tomato mechanism">
-  <div class="wrap">
-    <div class="relation rv">
-      <p class="relation__q">What relationship are we looking at?</p>
-      <p class="relation__pair"><span>Producer</span> <span class="relation__arrow">&#8596;</span> <span>Buyer or broker</span></p>
-      <ul class="dxq">
-        <li data-live="key">Who can wait?</li><li data-live="key">Who can move?</li><li data-live="on">Who can refuse?</li><li data-live="off">Who sets the conditions?</li>
-      </ul>
-    </div>
-
-    <div class="stack rv rv-d1" style="max-width:44rem;margin-bottom:2.5rem">
-      <span class="status status--told">Told to Hyago</span>
-      <p class="big">A producer described selling tomatoes on terms they could not, in practice, turn down.<button class="cite" data-claim="c05">05</button></p>
-      <p class="body">Nobody was holding them at gunpoint. The right to refuse was completely intact. It just had nowhere to go.</p>
-    </div>
-
-    <div class="wait" data-wait>
-      <div class="wait__stage">
+      <div class="reading-interrupt" data-tr="cut">
+        <div class="interrupt-word">NOT<br>QUITE.</div>
         <div>
-          <div class="wait__days"><span class="wait__daynum" data-wait-day>0</span><span class="wait__daylbl">days since harvest</span></div>
-          <div class="wait__bar" aria-hidden="true"><span class="wait__fill" data-wait-fill></span></div>
+          <p class="eyebrow">Reading interrupt / Wegerif</p>
+          <h3>The absence of a centre is not the absence of organization.</h3>
+          <p>Neighbourhood shops, traders, mills, transporters and markets can form a distributed provisioning system. Proximity, credit, and being able to buy only what tonight's cash will cover are part of what makes that system usable.</p>
+          <button class="source" data-source="S01" type="button">[S01]</button>
+          <p class="caveat"><strong>But I should not romanticize it.</strong> Affordability can sit on top of long hours, family labour, low pay and weak infrastructure.</p>
         </div>
-        <p class="wait__state" data-wait-state>The crop is picked. Right now the producer can say no to any price.</p>
-        <ul class="wait__opts" data-wait-opts aria-live="polite">
-          <li data-open="yes" data-opt="refuse">Refuse this price and sell later</li>
-          <li data-open="no" data-opt="move">Take the crop to another market</li>
-          <li data-open="no" data-opt="store">Hold the crop until the price moves</li>
-          <li data-open="no" data-opt="alt">Sell to a different buyer</li>
-        </ul>
       </div>
-      <div class="wait__panel">
+
+      <div class="map-module provisioning" data-tr="map">
+        <div class="map-copy">
+          <p class="eyebrow">Zoom out / Dar</p>
+          <h3>Where can one city's food come from?</h3>
+          <p>Wegerif and Wiskerke traced staple-food relations far beyond Dar's administrative boundaries. The lines here are selected traced relationships. They are not current volumes, and not a census of all food entering the city.</p>
+          <button class="source" data-source="S02" type="button">[S02]</button>
+        </div>
+        <img src="assets/data/dar_provisioning_map.svg" alt="Schematic map showing selected food provisioning links from Kibaigwa and Dodoma, Isyonje and Mbeya, and Ubaruku and Mbarali to Dar es Salaam." loading="lazy" />
+      </div>
+    </section>
+
+    <!-- ═══════════ 02 MOVEMENT ═══════════ -->
+    <section class="chapter movement" id="movement">
+      <div class="chapter-title dark-title" data-tr="cut">
+        <p class="chapter-num">02 / Movement</p>
+        <h2>The food exists.<br><em>Can it get there?</em></h2>
+      </div>
+
+      <div class="tomato-scrolly" id="tomatoScrolly">
+        <div class="tomato-sticky" data-state="time">
+          <div class="relationship"><span>Producer</span><i aria-hidden="true">↔</i><span>Buyer / broker</span></div>
+          <div class="tomato-graphic" aria-hidden="true">
+            <div class="road-line"><i></i></div>
+            <div class="tomato-fruit"><span class="leaf">✦</span></div>
+            <div class="tomato-clock"><b data-clock>day 0</b></div>
+            <div class="truck">▰</div>
+            <div class="storage-box">storage</div>
+            <div class="buyer-alt">another<br>buyer</div>
+          </div>
+          <p class="tomato-question" id="tomatoQuestion">You can say no.</p>
+          <p class="tomato-read" id="tomatoRead" aria-live="polite">Right now every option is open.</p>
+        </div>
+        <div class="tomato-steps">
+          <article class="t-step" data-state="time">
+            <p class="eyebrow">Told to me / HakiArdhi</p>
+            <h3>But the crop is perishable.</h3>
+            <p>I can be formally free to refuse a price. What that refusal is worth changes when the crop cannot wait.</p>
+          </article>
+          <article class="t-step" data-state="move">
+            <p class="eyebrow">Transport</p>
+            <h3>A truck changes who I am allowed to sell to.</h3>
+            <p>Without transport of my own, a distant market is not simply another option. Movement has a cost, a route, and an owner.</p>
+          </article>
+          <article class="t-step" data-state="store">
+            <p class="eyebrow">Storage</p>
+            <h3>Storage turns time into a resource.</h3>
+            <p>Delaying a sale widens what I can do. Storage itself needs infrastructure, finance and reliable access.</p>
+          </article>
+          <article class="t-step" data-state="buyer">
+            <p class="eyebrow">Alternatives</p>
+            <h3>“No” means more when there is somewhere else to go.</h3>
+            <p>The mechanism is not that brokers are bad. It is that perishability, transport, storage and alternative buyers change what refusing actually costs.</p>
+            <button class="source" data-source="S03" type="button">[S03]</button><button class="source" data-source="S14" type="button">[S14]</button>
+          </article>
+        </div>
+      </div>
+
+      <div class="data-beat" data-tr="cut">
+        <p class="eyebrow">One structural view / WFP spatial analysis</p>
+        <div class="big-stat"><strong>94%</strong><span>of agricultural area in the analysis lay beyond 1.3 km of primary roads.</span></div>
+        <div class="big-stat secondary"><strong>70%</strong><span>remained beyond 1.3 km even when tertiary roads were included.</span></div>
+        <p class="limit">This does <strong>not</strong> mean 70% of farmers have no road access. Paths and unclassified roads were excluded, and distance alone does not measure cost, quality, reliability or bargaining power.</p>
+        <button class="source" data-source="S03" type="button">[S03]</button>
+      </div>
+
+      <div class="question-wall" data-tr="dissolve">
+        <p class="eyebrow">Four questions I kept needing</p>
+        <div class="qword">WHO CAN <em>WAIT?</em></div>
+        <div class="qword">WHO CAN <em>MOVE?</em></div>
+        <div class="qword">WHO CAN <em>REFUSE?</em></div>
+        <div class="qword">WHO SETS <em>THE CONDITIONS?</em></div>
+        <p class="framework-note">Not four kinds of power. Four questions for looking at one relationship. In most scenes only one or two of them are doing any work.</p>
+        <div class="underlay"><span>POSITION → land · labour relation · assets · finance · organization · information</span><span>HISTORY → law · infrastructure · policy · conflict · institutions</span></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 03 MARKET POSITION ═══════════ -->
+    <section class="chapter market-position" id="market-position">
+      <div class="image-bleed market-photo" data-tr="still">
+        <img src="assets/images/market_logistics.webp" alt="Dense market scene with sacks, baskets, motorcycles and people moving goods." loading="lazy" />
+        <div class="bleed-copy"><p class="chapter-num">03 / Market position</p><h2>We are all in the same market.<br><em>Are we really in the same market?</em></h2></div>
+      </div>
+
+      <div class="three-positions" data-tr="note">
+        <article><span>01</span><h3>producer-seller</h3><p>Land and production sit upstream of the stall. Unsold food is a loss carried by the person who grew it.</p></article>
+        <article><span>02</span><h3>reseller</h3><p>Buys food elsewhere, rents or occupies selling space, and takes retail risk without having produced the crop.</p></article>
+        <article><span>03</span><h3>hired seller</h3><p>The asset in the arrangement may be labour time itself. “Who can wait?” means something very different here.</p></article>
+      </div>
+
+      <div class="middleperson split reverse" data-tr="page">
+        <img src="assets/images/bananas.webp" alt="Large bundles of bananas in a market." loading="lazy" />
         <div>
-          <p class="eyebrow" style="margin-bottom:.5rem">Change the position, not the person</p>
-          <p class="body small">Same producer. Same tomatoes. Same buyer. Add a resource and watch which options stop being closed.</p>
+          <p class="eyebrow">Missing middle</p>
+          <h3>An intermediary can be necessary <em>and</em> better positioned.</h3>
+          <div class="function-list"><span>aggregation</span><span>transport</span><span>matching</span><span>volume</span><span>search</span><span>risk</span></div>
+          <p>The question is not whether those functions are real work. They are.</p>
+          <p>The harder question is when performing a necessary function also produces more alternatives, more information, and more leverage than anyone else at the table has.</p>
+          <button class="source" data-source="S13" type="button">[S13]</button>
         </div>
-        <fieldset class="res">
-          <legend class="sr">Resources available to the producer</legend>
-          <button class="res__btn" type="button" aria-pressed="false" data-res="move">
-            <span class="res__box" aria-hidden="true"></span>
-            <span><span class="res__t">Transport</span><span class="res__d">A vehicle, or the cash to hire one, and a road that holds.</span></span>
-          </button>
-          <button class="res__btn" type="button" aria-pressed="false" data-res="store">
-            <span class="res__box" aria-hidden="true"></span>
-            <span><span class="res__t">Storage</span><span class="res__d">Somewhere the crop does not deteriorate while a decision is made.</span></span>
-          </button>
-          <button class="res__btn" type="button" aria-pressed="false" data-res="alt">
-            <span class="res__box" aria-hidden="true"></span>
-            <span><span class="res__t">Another buyer</span><span class="res__d">A second party who can actually be reached in time.</span></span>
-          </button>
-        </fieldset>
-        <p class="small muted" data-wait-read>Time is the only thing moving. Every day that passes takes an option off the table.</p>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="frame dark" aria-label="The mechanism stated">
-  <div class="wrap wrap--narrow stack-lg">
-    <div class="rv">
-      <p class="eyebrow">The mechanism</p>
-      <p class="big">When produce spoils quickly, formal freedom to refuse a deal can matter less than whether the producer can wait, transport the crop, store it, or reach another buyer.<button class="cite" data-claim="c06">06</button></p>
-    </div>
-    <div class="cols cols--2 rv rv-d1">
-      <div>
-        <span class="status status--ext">External evidence</span>
-        <p class="body small" style="margin-top:.8rem">Post-harvest loss, storage and transport are long-recognised constraints on smallholder market access. That is what carries the mechanism beyond one account &mdash; not the number of times I heard it.<button class="cite" data-claim="c07">07</button></p>
+      <div class="night-question" data-tr="still">
+        <img src="assets/images/market_inside.webp" alt="Covered market interior." loading="lazy" />
+        <div><p class="eyebrow">Kilombero / field window</p><h2>WHO GETS TO<br>STOP WORKING?</h2><p>Ownership does not automatically create rest, and standing in the same market does not mean people carry the same risk, assets or control.</p></div>
       </div>
-      <div>
-        <span class="status status--unknown">Limit</span>
-        <p class="body small" style="margin-top:.8rem">One interlocutor's tomato account is not evidence about every Tanzanian farmer, every crop, or every market. A crop that keeps changes this scene completely.</p>
+    </section>
+
+    <!-- ═══════════ 04 ORGANIZATION ═══════════ -->
+    <section class="chapter organization" id="organization">
+      <div class="chapter-title" data-tr="note">
+        <p class="chapter-num">04 / Organization</p>
+        <h2>What changes if I<br><em>do not negotiate alone?</em></h2>
       </div>
-    </div>
-    <p class="body rv" style="max-width:38rem">Which is why the road matters, and the distance to the market matters, and who owns the vehicle matters. Perishability is a clock. Everything else decides how fast it runs.</p>
-  </div>
-</section>
+      <div class="org-pair" data-tr="cut">
+        <div class="org-card">
+          <p class="eyebrow">Capacity</p><h3>TRAINING THE FARMER</h3>
+          <p>Knowledge, soil practices, technology, drought management and market literacy all matter.</p>
+          <p>But learning becomes power only when resources and the surrounding opportunity structure let it become action.</p>
+          <button class="source" data-source="S05" type="button">[S05]</button>
+        </div>
+        <div class="org-card strong">
+          <p class="eyebrow">Relation</p><h3>CHANGING THE TERMS</h3>
+          <p>Storage, aggregation and collective sale change when producers have to sell, how much volume they can offer, and whether they face a buyer alone.</p>
+          <button class="source" data-source="S04" type="button">[S04]</button>
+        </div>
+      </div>
+      <div class="reading-interrupt small-interrupt" data-tr="dissolve">
+        <div class="interrupt-word">WHOSE<br>GROUP?</div>
+        <div><p class="eyebrow">MVIWARUSHA ↔ MVIWATA</p><h3>Organization has a history too.</h3><p>Some collective structures are built and controlled by members. Others are shaped by state projects, donors, or programme logics. The word “cooperative” does not tell me who designed the organization, or who is able to change it.</p><button class="source" data-source="S04" type="button">[S04]</button></div>
+      </div>
+    </section>
 
-<!-- ══════════════════════════════ 3 · MARKET POSITION ══════════════════════════════ -->
-<section class="frame granite" aria-labelledby="p-h">
-  <div class="wrap">
-    <p class="eyebrow rv">Struggle three &middot; Market position</p>
-    <h2 class="huge rv rv-d1" id="p-h" style="max-width:15ch">Same market. Different positions.</h2>
-  </div>
-</section>
+    <!-- ═══════════ 05 LAND ═══════════ -->
+    <section class="chapter land" id="land">
+      <div class="land-hero" data-tr="still">
+        <img src="assets/images/pasture.webp" alt="Pasture, livestock and people at a distance." loading="lazy" />
+        <div><p class="chapter-num">05 / Land</p><h2>You can own land.<br><em>Can you actually use it on your terms?</em></h2><p class="land-q">Can you use it?<br>Can you keep it?<br>Can you move through it?<br>Whose claim counts?</p></div>
+      </div>
 
-<section class="frame dark" aria-label="Positions inside one market">
-  <div class="wrap">
-    <div class="pos" data-pos>
-      <div>
-        <figure>
-          <div class="media media--wide" data-asset="kilombero">
-            <div class="plate">
-              <span class="plate__tag">Field window</span>
-              <p class="plate__line">One market. The photograph cannot tell you who is standing where.</p>
-              <p class="plate__foot"></p>
-            </div>
+      <div class="sketchbook-pair" id="fieldnotes" data-tr="page">
+        <img src="assets/images/sketch_open.webp" alt="Hyago's May 28 field-note spread with questions about rural development, collective land, inclusion, land-use planning and digital mapping." loading="lazy" />
+        <div>
+          <p class="eyebrow">Real field notes / May 28</p>
+          <h3>Before these were arguments, they were messy questions.</h3>
+          <div class="real-phrases"><span>collective land</span><span>there's a lack of real inclusion</span><span>land use plan solve the problem?</span><span>what does pastoralists want?</span><span>Digital mapping</span></div>
+          <p>The notebook stays visible because the field question came before the tidy framework. Land is not only ownership. For pastoral livelihoods, movement itself is part of what makes land usable.</p>
+          <button class="source" data-source="S07" type="button">[S07]</button>
+        </div>
+      </div>
+
+      <div class="history-underlay" data-tr="map">
+        <p class="eyebrow">History under the relationship</p>
+        <h3>Why do today's feasible positions look like this?</h3>
+        <div class="timeline-grid">
+          <div class="year">1967–76</div><div class="tz"><strong>Tanzania</strong><br>Arusha Declaration, then Ujamaa, then compulsory villagization. State projects reorganized settlement, production and land administration.</div><div class="ug blank"><strong>Northern Uganda</strong><br><em>no equivalent</em></div>
+          <div class="year">1976 / 1982</div><div class="tz"><strong>Tanzania</strong><br>Marketing cooperatives abolished, then reintroduced. “Cooperative” could mean farmer organization, state instrument, or both.</div><div class="ug blank"><em>no equivalent</em></div>
+          <div class="year">1980s–90s</div><div class="tz"><strong>Tanzania</strong><br>Changing state and market relations. MVIWATA emerged in 1993 in this political and economic context.</div><div class="ug"><strong>Northern Uganda</strong><br>1986 to 2006 conflict and mass displacement disrupted land-based livelihoods and institutions.</div>
+          <div class="year">1991–99</div><div class="tz"><strong>Tanzania</strong><br>Land Commission, then the 1995 National Land Policy, then the 1999 Land Act and Village Land Act.</div><div class="ug blank"><em>no equivalent</em></div>
+          <div class="year">post-conflict</div><div class="tz blank"><em>no equivalent needed</em></div><div class="ug"><strong>Northern Uganda</strong><br>Post-war land commercialization and struggles over land described as unused or available for investment.</div>
+        </div>
+        <p class="limit">The two columns do not line up, and I am not making them. Structural adjustment is not Tanzania's version of a war. Ujamaa is not northern Uganda's displacement.</p>
+        <div><button class="source" data-source="S06" type="button">[S06]</button><button class="source" data-source="S08" type="button">[S08]</button></div>
+      </div>
+    </section>
+
+    <!-- ═══════════ 06 COFFEE ═══════════ -->
+    <section class="chapter coffee" id="coffee">
+      <div class="coffee-sensory" data-tr="dissolve">
+        <div class="coffee-word">COFFEE.</div>
+        <img src="assets/images/coffee_cherries.webp" alt="Coffee cherries on a coffee plant." loading="lazy" />
+        <video muted loop playsinline preload="none" aria-label="Hyago among coffee plants"><source src="assets/video/hyago_coffee_field.mp4" type="video/mp4" /></video>
+        <div class="coffee-copy"><p>I knew this one.</p><p class="fainter">Or I thought I did.</p></div>
+      </div>
+
+      <div class="processing-frame split" data-tr="page">
+        <img src="assets/images/coffee_processing.webp" alt="Hyago and another person working at coffee-processing equipment filled with red coffee cherries." loading="lazy" />
+        <div><p class="chapter-num">06 / Value</p><h2>Good coffee is<br><em>not yet market power.</em></h2><p>At Msumbi and Koffeekat the encounters raised questions about quality, processing, shops, certification and market literacy.</p><p>Two memorable businesses are still two field windows. They are not a national supply chain.</p><button class="source" data-source="S11" type="button">[S11]</button></div>
+      </div>
+
+      <div class="coffee-map-module">
+        <div class="coffee-map-copy">
+          <p class="eyebrow">One map / three spatial systems</p>
+          <h3 id="coffeeMapQuestion">Where is coffee produced?</h3>
+          <p id="coffeeMapDesc">Official TCB material identifies major Arabica geography in the north and the southern highlands, and western Robusta geography around Kagera. This is categorical. No regional production intensity is implied.</p>
+          <div class="map-buttons" role="group" aria-label="Coffee map layers">
+            <button class="map-btn active" data-layer="production" type="button">1 · production</button>
+            <button class="map-btn" data-layer="auction" type="button">2 · institutions</button>
+            <button class="map-btn" data-layer="field" type="button">3 · field window</button>
           </div>
-          <figcaption data-caption="kilombero"></figcaption>
-        </figure>
-        <p class="body small muted" style="margin-top:1.2rem">&ldquo;Farmer&rdquo; is not a class position. Three people can sell the same vegetables side by side and be in three different economies.<button class="cite" data-claim="c08">08</button></p>
-      </div>
-      <div>
-        <div class="pos__tabs" role="tablist" aria-label="Who is selling">
-          <button class="pos__tab" role="tab" aria-selected="true" data-postab="producer">Producer-seller</button>
-          <button class="pos__tab" role="tab" aria-selected="false" data-postab="reseller">Reseller</button>
-          <button class="pos__tab" role="tab" aria-selected="false" data-postab="employee">Hired seller</button>
-        </div>
-        <div class="pos__body" data-posbody role="tabpanel" aria-live="polite"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="frame" aria-label="The intermediary">
-  <div class="wrap stack-lg">
-    <div class="rv">
-      <p class="eyebrow">The intermediary</p>
-      <h2 class="big" style="max-width:24ch">The easiest sentence to write here would be wrong.</h2>
-    </div>
-    <div class="cols cols--2">
-      <div class="rv rv-d1">
-        <p class="body">Middleman equals exploiter is a satisfying line and a poor analysis. Someone has to aggregate small volumes into a load worth moving. Someone has to own or hire the vehicle, know which buyer wants what this week, front the cash, and carry the loss when the load spoils.<button class="cite" data-claim="c09">09</button></p>
-        <ul class="words" data-words style="margin-top:1.5rem">
-          <li>Aggregation</li><li>Transport</li><li>Matching</li><li>Volume</li><li>Search</li><li>Risk</li>
-        </ul>
-      </div>
-      <div class="rv rv-d2">
-        <p class="big" style="margin-bottom:1.2rem">So the question is not whether the function is necessary. It is:</p>
-        <p class="big tom" style="max-width:20ch">When does a necessary function become a stronger negotiating position?</p>
-        <div style="margin-top:2rem">
-          <span class="status status--unknown">Unknown</span>
-          <p class="body small" style="margin-top:.8rem">How value is actually divided along these chains was not established by this fieldwork. No margin is calculated here, because no margin was verified.<button class="cite" data-claim="c10">10</button></p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════ 4 · ORGANIZATION ══════════════════════════════ -->
-<section class="frame granite" aria-labelledby="o-h">
-  <div class="wrap">
-    <p class="eyebrow rv">Struggle four &middot; Organisation</p>
-    <h2 class="huge rv rv-d1" id="o-h" style="max-width:18ch">Training a farmer. Or changing the relationship the farmer negotiates inside.</h2>
-  </div>
-</section>
-
-<section class="frame" aria-label="Organisation">
-  <div class="wrap">
-    <div class="cols cols--wide-left">
-      <div class="stack rv">
-        <p class="body">A great deal of rural development is addressed to the producer: better methods, better seed, better records, better practice. All of it can be genuinely useful. None of it necessarily changes who can wait.</p>
-        <p class="body">Collective storage is a different kind of intervention. Aggregate the crop, hold it, sell it together, and the clock from the last chapter slows down. That is not a skill being added to a person. That is a resource being added to a position.<button class="cite" data-claim="c11">11</button></p>
-        <p class="big tom" style="margin-top:1.5rem;max-width:24ch">Is helping a farmer survive an unequal relationship the same as helping farmers change it?</p>
-      </div>
-      <div class="rv rv-d2">
-        <figure>
-          <div class="media media--tall" data-asset="recoda">
-            <div class="plate">
-              <span class="plate__tag">Field window &middot; Northern Tanzania</span>
-              <p class="plate__line">A method being taught is easy to photograph. A bargaining position is not.</p>
-              <p class="plate__foot"></p>
-            </div>
+          <p class="map-limit">Production geography ≠ auction geography ≠ where I stood.</p>
+          <div class="auction-list" data-zones hidden>
+            <p><strong>MOSHI</strong> · Kilimanjaro, Arusha, Manyara, Tanga</p>
+            <p><strong>MBOZI</strong> · Mbeya, Katavi, Songwe</p>
+            <p><strong>BUKOBA</strong> · Kagera, Mara, Kigoma, Mwanza</p>
+            <p><strong>MBINGA</strong> · Iringa, Njombe, Ruvuma</p>
           </div>
-          <figcaption data-caption="recoda"></figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="frame frame--tight pearlbg" aria-label="Reading: Duveskog">
-  <div class="wrap">
-    <div class="reading rv">
-      <p class="reading__who">Reading &middot; Duveskog</p>
-      <p class="reading__line">Participation matters when it changes actors' capacity to define and act on problems.</p>
-      <p class="reading__does">Which sets a much harder test than attendance. Presence is not consultation. Consultation is not participation. Participation is not representation. Representation is not bargaining power. Bargaining power is not decision-making power.<button class="cite" data-claim="c12">12</button></p>
-      <p class="reading__note">Editorial compression of the argument, not a quotation.</p>
-    </div>
-  </div>
-</section>
-
-<section class="frame dark" aria-label="Whose organisation">
-  <div class="wrap stack-lg">
-    <div class="rv">
-      <p class="eyebrow">The complication</p>
-      <h2 class="big" style="max-width:26ch">Organisations have origins, and the origin shows up later in what the organisation can say no to.</h2>
-    </div>
-    <div class="cols cols--2 rv rv-d1">
-      <p class="body">Some groups formed themselves. Some were formed around a project, a funder, or a requirement. Cooperatives have genuinely shifted terms for their members, and cooperatives have also been weak, captured, or built to a shape somebody else specified.<button class="cite" data-claim="c13">13</button></p>
-      <div>
-        <div class="reading" style="background:transparent;border-left-color:var(--highlight);padding:0 0 0 1.5rem">
-          <p class="reading__who" style="color:var(--highlight)">Reading &middot; Martiniello and Nyamsenda</p>
-          <p class="reading__line" style="color:var(--pearl);font-size:clamp(1.4rem,3.4vw,2.2rem)">Whose organisation is it?</p>
-          <p class="reading__note" style="color:color-mix(in srgb,var(--pearl) 65%,transparent)">Editorial compression, not a quotation.</p>
+          <button class="source" data-source="S09" type="button">[S09]</button><button class="source" data-source="S10" type="button">[S10]</button>
+          <p class="map-prov" id="mapProv"></p>
         </div>
-        <p class="body small muted" style="margin-top:1.5rem"><span class="status status--unknown">Unknown</span> The origin story of the specific organisations I met was not something I established. I did not ask, which is its own finding about how I was looking.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════ 5 · LAND ══════════════════════════════ -->
-<section class="frame granite" aria-labelledby="l-h">
-  <div class="wrap">
-    <p class="eyebrow rv">Struggle five &middot; Land</p>
-    <h2 class="huge rv rv-d1" id="l-h" style="max-width:12ch">You have land.</h2>
-  </div>
-</section>
-
-<section class="frame dark" aria-label="Land questions">
-  <div class="wrap">
-    <ul class="qlist" data-qlist>
-      <li>Can you use it?</li>
-      <li>Can you keep it?</li>
-      <li>Can you move through it?</li>
-      <li>Whose claim counts?</li>
-      <li>Who gets to call it productive?</li>
-    </ul>
-  </div>
-</section>
-
-<section class="frame" aria-label="Mobility and boundaries">
-  <div class="wrap">
-    <div class="relation rv">
-      <p class="relation__q">What relationship are we looking at?</p>
-      <p class="relation__pair"><span>Pastoralist</span> <span class="relation__arrow">&#8596;</span> <span>State and village institution</span></p>
-      <ul class="dxq">
-        <li data-live="on">Who can wait?</li><li data-live="key">Who can move?</li><li data-live="on">Who can refuse?</li><li data-live="key">Who sets the conditions?</li>
-      </ul>
-    </div>
-    <div class="cols cols--wide-left">
-      <div class="stack rv rv-d1">
-        <p class="body">For a land use that depends on movement, a boundary is not a neutral administrative line. Planning categories decide what counts as productive use, and land that is used by moving across it can read, on a plan, as land not being used at all.<button class="cite" data-claim="c14">14</button></p>
-        <p class="body">This is where the questions stop being about a single transaction. Nobody in this relationship is negotiating a price. Somebody is deciding what category the land is in, and everything else follows from that.</p>
-      </div>
-      <div class="rv rv-d2">
-        <figure>
-          <div class="media media--wide" data-asset="arusha-land">
-            <div class="plate">
-              <span class="plate__tag">Northern Tanzania</span>
-              <p class="plate__line">Land that is used by moving across it.</p>
-              <p class="plate__foot"></p>
-            </div>
-          </div>
-          <figcaption data-caption="arusha-land"></figcaption>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="frame frame--tight" aria-label="Field notebook">
-  <div class="wrap">
-    <div class="cols cols--wide-right">
-      <div class="rv">
-        <figure>
-          <div class="media media--square" data-asset="sketchbook-may28">
-            <div class="plate" style="background:linear-gradient(150deg,#A85A3C,#6E3A26)">
-              <span class="plate__tag">Notebook</span>
-              <p class="plate__line">Questions, before they became arguments.</p>
-              <p class="plate__foot"></p>
-            </div>
-          </div>
-          <figcaption data-caption="sketchbook-may28"></figcaption>
-        </figure>
-      </div>
-      <div class="notebook rv rv-d1">
-        <p class="notebook__h">What was in the notebook that day</p>
-        <ul class="notebook__items">
-          <li>collective land</li>
-          <li>Vision 2050</li>
-          <li>sustainable development goals</li>
-          <li>Maasai</li>
-          <li>lack of real inclusion</li>
-          <li>land use plan</li>
-          <li>what do pastoralists want?</li>
-          <li>digital mapping</li>
-        </ul>
-        <p class="notebook__f">These are the themes as they were written down, set in type rather than imitated in handwriting. Nothing here is a reconstruction of a page that does not exist.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="frame frame--tight pearlbg" aria-label="Reading: Laltaika">
-  <div class="wrap">
-    <div class="reading rv">
-      <p class="reading__who">Reading &middot; Laltaika</p>
-      <p class="reading__line">The village has edges.</p>
-      <p class="reading__does">And once it does, mobility becomes trespass somewhere. The edge is not a fact about the landscape. It is a fact about administration, and it has a date.</p>
-      <p class="reading__note">Editorial compression of the argument, not a quotation.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════ HISTORY ══════════════════════════════ -->
-<section class="frame dark" id="history" aria-labelledby="h-h">
-  <div class="wrap stack-lg">
-    <div class="rv">
-      <p class="eyebrow">Underneath the present relationship</p>
-      <h2 class="big" id="h-h" style="max-width:24ch">Why do the institutions I walked into look the way they do?</h2>
-      <p class="body small muted" style="margin-top:1rem;max-width:46ch">This is not a history chapter. It is the minimum needed to stop the present from looking natural.</p>
-    </div>
-    <div class="tl">
-      <div class="tl__col rv">
-        <h3>Tanzania</h3>
-        <ul class="tl__items" data-timeline="TZ"></ul>
-      </div>
-      <div class="tl__col rv rv-d2">
-        <h3>Northern Uganda</h3>
-        <ul class="tl__items" data-timeline="UG"></ul>
-      </div>
-    </div>
-    <p class="body small muted rv" style="max-width:48rem">The two columns do not line up, and they are not made to. Structural adjustment is not Tanzania's version of northern Uganda's war. Ujamaa is not northern Uganda's displacement. Where there is no genuine counterpart, the column says so and stays empty.<button class="cite" data-claim="c16">16</button></p>
-  </div>
-</section>
-
-<!-- ══════════════════════════════ 6 · COFFEE ══════════════════════════════ -->
-<section class="frame coffeebg" aria-labelledby="c-h">
-  <div class="wrap stack-lg">
-    <p class="eyebrow rv">Struggle six &middot; Value</p>
-    <h2 class="display rv rv-d1" id="c-h">Coffee.</h2>
-    <p class="huge rv rv-d2">I knew this one.</p>
-    <p class="huge rv rv-d3" style="opacity:.75">Or I thought I did.</p>
-  </div>
-</section>
-
-<section class="frame frame--tight" aria-label="Coffee, sensory">
-  <div class="wrap">
-    <div class="cols cols--2">
-      <figure class="rv">
-        <div class="media media--square" data-asset="coffee-cherries">
-          <div class="plate" style="background:linear-gradient(150deg,#7E9A6B,#2E4436)">
-            <span class="plate__tag">Field window &middot; Arusha region</span>
-            <p class="plate__line">Cherries, still on the plant, still worth almost nothing to anyone here.</p>
-            <p class="plate__foot"></p>
-          </div>
-        </div>
-        <figcaption data-caption="coffee-cherries"></figcaption>
-      </figure>
-      <figure class="rv rv-d2">
-        <div class="media media--square" data-asset="coffee-cup">
-          <div class="plate" style="background:linear-gradient(150deg,#765942,#2A1F18)">
-            <span class="plate__tag">The other end</span>
-            <p class="plate__line">A cup, priced by everything that happened in between.</p>
-            <p class="plate__foot"></p>
-          </div>
-        </div>
-        <figcaption data-caption="coffee-cup"></figcaption>
-      </figure>
-    </div>
-    <div class="wrap--narrow rv" style="margin-top:clamp(2.5rem,7vh,5rem)">
-      <p class="huge">Producing something valuable is not the same as capturing its value.<button class="cite" data-claim="c19">19</button></p>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════ COFFEE MAP ══════════════════════════════ -->
-<section class="frame dark" id="map" aria-labelledby="map-h">
-  <div class="wrap">
-    <p class="eyebrow rv">Tanzania &middot; Coffee</p>
-    <h2 class="big rv rv-d1" id="map-h" style="max-width:26ch;margin-bottom:2.5rem">Three different things a map of coffee can mean.</h2>
-    <div class="map" id="coffeemap">
-      <div class="map__figure">
-        <div id="map-svg" role="img" aria-labelledby="map-h" aria-describedby="map-desc"></div>
-        <p id="map-desc" class="sr">A map of Tanzania's regions. Layers can be turned on for coffee production geography, the sector's auction and zone geography, and the two sites in Arusha region where this project's fieldwork took place.</p>
-      </div>
-      <div class="map__side">
-        <div class="map__steps" role="group" aria-label="Map layers">
-          <button class="map__step" type="button" aria-pressed="false" data-layer="production">
-            <b>Where coffee is produced</b>
-            <span>Categorical geography only. Region fills express category, never quantity.</span>
-          </button>
-          <button class="map__step" type="button" aria-pressed="false" data-layer="institutional">
-            <b>How the sector organises market access</b>
-            <span>Auction and zone geography, drawn as outline and node. A different kind of fact.</span>
-          </button>
-          <button class="map__step" type="button" aria-pressed="false" data-layer="field">
-            <b>Where I actually stood</b>
-            <span>Two sites, one region, a few days.</span>
-          </button>
-        </div>
-        <ul class="legend" id="map-legend"></ul>
-        <p class="mapnote" id="map-note"></p>
-
-        <div class="map__refuse">
-          <p class="mid rv" data-mapcue="production">This map can show where coffee grows.</p>
-          <p class="mid rv" data-mapcue="institutional">It can show how the sector organises market geography.</p>
-          <p class="mid rv" data-mapcue="field">It can show where I stood.</p>
-          <p class="huge tom rv" data-mapcue="strip" style="margin-top:clamp(1.5rem,5vh,3rem)">It cannot show who captures value.<button class="cite" data-claim="c17">17</button></p>
-          <p class="body small muted rv" style="margin-top:1.5rem">Two of those layers are institutional facts about a sector. One is a note about my own itinerary.<button class="cite" data-claim="c18">18</button> None of them is a distribution of who ends up with the money, and drawing one would be inventing it.</p>
+        <div class="coffee-map-stage" data-layer="production" data-tr="map">
+          <div id="coffeeMap" role="img" aria-labelledby="coffeeMapQuestion" aria-describedby="coffeeMapDesc"></div>
         </div>
       </div>
-    </div>
-  </div>
-</section>
 
-<section class="frame granite" aria-label="The four questions return">
-  <div class="wrap">
-    <p class="eyebrow rv">So you go back to the relationship</p>
-    <ul class="qlist" data-qlist style="border-color:rgba(255,255,255,.25)">
-      <li>Who can wait?</li>
-      <li>Who can move?</li>
-      <li>Who can refuse?</li>
-      <li>Who sets the conditions?</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ══════════════════════════════ COFFEE FUNCTIONS ══════════════════════════════ -->
-<section class="frame dark" aria-labelledby="fn-h">
-  <div class="wrap">
-    <p class="eyebrow rv">An analytical sequence, not a route</p>
-    <h2 class="big rv rv-d1" id="fn-h" style="max-width:28ch">Each step adds a function, and each function requires something not everyone has.</h2>
-    <p class="body small muted rv rv-d1" style="max-width:44rem;margin-top:1rem;margin-bottom:2rem">This is not the traced journey of an observed bean. No coffee in this project was followed from a plant to a cup. It is a sequence of functions, opened one at a time, to show where the requirements sit.</p>
-    <ul class="ladder rv rv-d2" id="ladder"></ul>
-    <p class="body small muted rv" style="margin-top:2rem;max-width:44rem"><em class="term">Value added is not value captured.</em> Where the split is unknown, this site writes unknown and leaves it there.<button class="cite" data-claim="c19">19</button></p>
-  </div>
-</section>
-
-<!-- ══════════════════════════════ LABOUR GAP ══════════════════════════════ -->
-<section class="break" aria-labelledby="who-h">
-  <h2 class="break__q" id="who-h">Who picked it?</h2>
-  <p class="break__after"><span class="status status--unknown">Unknown</span></p>
-  <p class="break__after">This project learned a great deal about owners, processors, buyers, markets and organisations, and very little about the people whose hands were on the crop. There is no photograph here standing in for that answer, and no plausible sentence filling the space. The gap is the finding.<button class="cite" data-claim="c21">21</button></p>
-</section>
-
-<!-- ══════════════════════════════ GULU ══════════════════════════════ -->
-<section class="frame granite" aria-labelledby="g-h">
-  <div class="wrap">
-    <p class="eyebrow rv">Comparative field window &middot; Northern Uganda</p>
-    <h2 class="huge rv rv-d1" id="g-h" style="max-width:20ch">Not a second country. A place where the mechanism gets tested.</h2>
-  </div>
-</section>
-
-<section class="frame" aria-label="Two relations, one person">
-  <div class="wrap stack-lg">
-    <div class="rv">
-      <figure>
-        <div class="media media--cine" data-asset="gulu-farm">
-          <div class="plate">
-            <span class="plate__tag">Field window &middot; near Gulu</span>
-            <p class="plate__line">One farm. One owner. Two entirely different relationships.</p>
-            <p class="plate__foot"></p>
-          </div>
-        </div>
-        <figcaption data-caption="gulu-farm"></figcaption>
-      </figure>
-    </div>
-    <div class="cols cols--2">
-      <div class="rv">
-        <div class="relation">
-          <p class="relation__q">First relationship</p>
-          <p class="relation__pair"><span>Farm owner</span> <span class="relation__arrow">&#8596;</span> <span>Buyer</span></p>
-          <ul class="dxq">
-            <li data-live="key">Who can wait?</li><li data-live="on">Who can move?</li><li data-live="key">Who can refuse?</li><li data-live="on">Who sets the conditions?</li>
-          </ul>
-        </div>
-        <p class="body">Here the owner is the constrained party: prices arrive from elsewhere, transport costs what it costs, demand is set by people who will never see this farm. Everything from the tomato chapter applies.</p>
+      <div class="map-refusal" data-tr="cut">
+        <p>This map can show <strong>where coffee grows.</strong></p>
+        <p>It can show <strong>how the sector organizes market geography.</strong></p>
+        <p>It can show <strong>where I stood.</strong></p>
+        <h2>IT CANNOT SHOW<br><em>WHO CAPTURES VALUE.</em></h2>
       </div>
-      <div class="rv rv-d2">
-        <div class="relation" style="border-top-color:var(--forest)">
-          <p class="relation__q">Same person, second relationship</p>
-          <p class="relation__pair"><span>Farm owner</span> <span class="relation__arrow" style="color:var(--forest)">&#8596;</span> <span>Worker</span></p>
-          <ul class="dxq">
-            <li data-live="key">Who can wait?</li><li data-live="off">Who can move?</li><li data-live="key">Who can refuse?</li><li data-live="key">Who sets the conditions?</li>
-          </ul>
-        </div>
-        <p class="body">And here the same person sets terms. Hours, pay, whether there is work next week. Nothing about the first relationship softens the second one.<button class="cite" data-claim="c22">22</button></p>
+
+      <div class="coffee-gates" data-tr="note">
+        <p class="eyebrow">Follow the functions, not a fictional bean</p>
+        <p class="gates-note">No coffee in this project was followed from a plant to a cup. This is a sequence of functions, opened one at a time, to show where the requirements sit.</p>
+        <ul class="gate-list" id="gateList"></ul>
+        <p class="gates-foot"><strong>Value added is not value captured.</strong> Where the split is unknown, I write unknown and leave it there.</p>
       </div>
-    </div>
-    <p class="big rv" style="max-width:26ch">Which is why &ldquo;the farmer has low power&rdquo; is not an answer. It is a failure to name the relationship.</p>
-  </div>
-</section>
+    </section>
 
-<!-- ══════════════════════════════ CARWODEPE ══════════════════════════════ -->
-<section class="frame dark" aria-label="Development becomes material">
-  <div class="wrap">
-    <p class="eyebrow rv">When people were asked what development meant</p>
-    <ul class="words words--mixed" data-words style="margin-top:1.5rem">
-      <li>Water</li><li>Road</li><li>Electricity</li><li>House</li><li>Motorcycle</li><li>School</li>
-    </ul>
-  </div>
-</section>
+    <!-- ═══════════ LABOUR GAP ═══════════ -->
+    <section class="labour-gap" data-tr="silence">
+      <p class="eyebrow">The chain breaks here</p>
+      <h2>WHO<br>PICKED IT?</h2>
+      <div class="broken-line" aria-hidden="true"></div>
+      <p>I followed owners, processors, markets and organizations far more carefully than I followed coffee labour. Who worked, under what arrangement, at what wage: I did not establish it.</p>
+      <p class="unknown">UNKNOWN IS AN ANSWER.</p>
+      <p class="gap-note">There is no photograph here standing in for that answer.</p>
+    </section>
 
-<section class="frame" aria-label="CARWODEPE">
-  <div class="wrap">
-    <div class="cols cols--wide-right cols--align-end">
-      <div class="rv">
-        <figure>
-          <div class="media media--tall" data-asset="carwodepe-grinding">
-            <div class="plate">
-              <span class="plate__tag">Field window &middot; Northern Uganda</span>
-              <p class="plate__line">Grinding, by hand, for as long as it takes.</p>
-              <p class="plate__foot"></p>
-            </div>
-          </div>
-          <figcaption data-caption="carwodepe-grinding"></figcaption>
-        </figure>
+    <!-- ═══════════ GULU ═══════════ -->
+    <section class="chapter gulu">
+      <div class="image-bleed" data-tr="still">
+        <img src="assets/images/field.webp" alt="A person walking along a tilled field in northern Uganda." loading="lazy" />
+        <div class="bleed-copy"><p class="eyebrow light">Comparative field window / northern Uganda</p><h2>SAME QUESTION.<br><em>DIFFERENT RELATIONSHIP.</em></h2></div>
       </div>
-      <div class="stack rv rv-d2">
-        <span class="status status--told">Told to Hyago</span>
-        <p class="huge">Not having to do this by hand.</p>
-        <p class="huge tom">And women can eat chicken.</p>
-        <p class="body">The second sentence took longer to understand than the first. A grinding machine is time. What a woman is permitted to eat is a rule inside a household, and it had changed.<button class="cite" data-claim="c23">23</button></p>
-        <p class="body small muted">One collective. Fifty-two women. Six villages. That is the whole extent of it, and it is not a claim about women in northern Uganda, in Uganda, or anywhere else.</p>
+      <div class="relation-morph" data-tr="cut">
+        <div class="relation-card"><span>FARM OWNER</span><i aria-hidden="true">↔</i><span>BUYER</span><p>Prices, transport costs, demand and buyers all constrain what the owner can do.</p></div>
+        <div class="morph-arrow">↓ change the relationship</div>
+        <div class="relation-card inverse"><span>FARM OWNER</span><i aria-hidden="true">↔</i><span>WORKER</span><p>The same person now sets terms: hours, pay, and whether there is work next week.</p></div>
+        <p class="framework-note">“Farmer” is not one class position. Saying the farmer has low power is not an answer, it is a failure to name the relationship.</p>
+        <button class="source" data-source="S15" type="button">field source</button>
       </div>
-    </div>
-  </div>
-</section>
+      <div class="gulu-grid" data-tr="contact"><img src="assets/images/gulu_coffee.webp" alt="Young coffee plant on the Gulu-area farm." loading="lazy" /><img src="assets/images/poultry.webp" alt="Poultry on the Gulu-area farm." loading="lazy" /><div class="grid-copy"><p class="eyebrow">Successful farm?</p><h3>Successful for whom?</h3><p>Production, diversification and plans to process more coffee can sit alongside unanswered labour questions. A business can be squeezed upstream and still transmit that pressure downward.</p></div></div>
+    </section>
 
-<section class="frame granite" aria-label="The relation shifts inward">
-  <div class="wrap">
-    <div class="cols cols--2">
-      <div class="rv">
-        <div class="relation">
-          <p class="relation__q">The relationship being funded</p>
-          <p class="relation__pair"><span>Collective</span> <span class="relation__arrow">&#8596;</span> <span>Institution</span></p>
-        </div>
-        <p class="body">This is the relationship a project is designed around, reported on, and evaluated against. Resources arrive here.</p>
+    <!-- ═══════════ 07 HOUSEHOLD ═══════════ -->
+    <section class="chapter household">
+      <div class="chapter-title" data-tr="note">
+        <p class="chapter-num">07 / Household</p>
+        <h2>Who gets to<br><em>eat the chicken?</em></h2>
       </div>
-      <div class="rv rv-d2">
-        <div class="relation">
-          <p class="relation__q">The relationship it lands inside</p>
-          <p class="relation__pair"><span>Woman</span> <span class="relation__arrow">&#8596;</span> <span>Household</span></p>
-          <ul class="dxq">
-            <li data-live="on">Who can wait?</li><li data-live="off">Who can move?</li><li data-live="key">Who can refuse?</li><li data-live="key">Who sets the conditions?</li>
-          </ul>
-        </div>
-        <p class="body">Land, income, what counts as food for whom, whose labour is assumed, who decides. None of it is settled by the first relationship going well.<button class="cite" data-claim="c24">24</button></p>
+      <div class="development-words" data-words><span>WATER</span><span>ROAD</span><span>ELECTRICITY</span><span>SCHOOL</span><span>HOUSE</span><span>MOTORCYCLE</span></div>
+      <div class="grinding-scene" data-tr="still">
+        <video muted loop playsinline preload="none" aria-label="A woman manually grinding grain during the CARWODEPE field visit"><source src="assets/video/grinding.mp4" type="video/mp4" /></video>
+        <div><p class="eyebrow">CARWODEPE / local group account</p><h2>NOT HAVING TO<br>DO THIS BY HAND.</h2><p>When the women described rural development, they named material things: water, roads, electricity, stronger houses, transport, and less exhausting manual work.</p></div>
       </div>
-    </div>
-    <p class="huge rv" style="max-width:22ch;margin-top:clamp(2.5rem,7vh,4.5rem)">Community control does not guarantee equal control inside the community.</p>
-  </div>
-</section>
-
-<!-- ══════════════════════════════ LEGIBILITY ══════════════════════════════ -->
-<section class="frame dark" aria-labelledby="leg-h">
-  <div class="wrap stack-lg">
-    <div class="rv">
-      <p class="eyebrow">Cross-cutting struggle &middot; Legibility</p>
-      <h2 class="huge" id="leg-h" style="max-width:14ch">Who gets recognised?</h2>
-    </div>
-    <div class="cols cols--2 rv rv-d1">
-      <p class="body">A waste pickers' organisation in Dar was the first place this became obvious. Before anything can be negotiated, somebody has to be visible to the institution being negotiated with &mdash; countable, addressable, in a category that already exists.</p>
-      <p class="body">Recognition is rarely granted to people as they are. It tends to be granted to people once they present themselves in terms the institution already reads.<button class="cite" data-claim="c25">25</button></p>
-    </div>
-    <ul class="statuses rv rv-d2" style="max-width:60rem">
-      <li><span class="mid">Waste picker</span><span class="body" style="margin:0">becomes a figure in a report</span></li>
-      <li><span class="mid">Collective</span><span class="body" style="margin:0">becomes a constitution and a registration</span></li>
-      <li><span class="mid">Coffee</span><span class="body" style="margin:0">becomes an origin, a document, a traceable lot</span></li>
-      <li><span class="mid">Land</span><span class="body" style="margin:0">becomes a map and a legal category</span></li>
-      <li><span class="mid">A researcher</span><span class="body" style="margin:0">becomes a fundable grant category</span></li>
-    </ul>
-    <p class="body rv" style="max-width:44rem">Every one of those transformations opens a door. Every one of them also requires the thing being recognised to reorganise itself into a shape somebody else specified. Both halves are true, and the second half is the one that usually goes unmentioned.</p>
-  </div>
-</section>
-
-<!-- ══════════════════════════════ CONDITIONS ══════════════════════════════ -->
-<section class="frame dark" aria-labelledby="cond-h">
-  <div class="wrap stack-lg">
-    <div class="rv">
-      <p class="eyebrow">The fourth question, taken apart</p>
-      <h2 class="huge" id="cond-h" style="max-width:16ch">Who sets the conditions?</h2>
-      <p class="body rv" style="max-width:44rem;margin-top:1.2rem">Left whole, this question collapses everything into one bucket. Owning a truck and holding the authority to classify land are both &ldquo;setting conditions&rdquo;, and they are not remotely the same kind of power.<button class="cite" data-claim="c26">26</button></p>
-    </div>
-    <div class="grid4 rv rv-d1">
-      <div>
-        <h3>Material</h3>
-        <ul><li>Road</li><li>Storage</li><li>Water</li><li>Processing capacity</li></ul>
-        <p>Can be bought, built, or lost. Ownership is the lever.</p>
+      <div class="chicken-line" data-tr="cut">AND WOMEN CAN EAT <strong>CHICKEN.</strong></div>
+      <div class="household-shift split" data-tr="page">
+        <img src="assets/images/carwodepe_group.webp" alt="Hyago seated with members of CARWODEPE during the local field encounter." loading="lazy" />
+        <div><h3>Collective control does not tell me who has control <em>inside</em> the collective or the household.</h3><p>CARWODEPE connected seeds, small loans, collective selling and institutional recognition with changes in land, income, food and household voice.</p><p>That account belongs to this group and these interlocutors. It is not a claim about Ugandan women.</p><button class="source" data-source="S05" type="button">[S05]</button><button class="source" data-source="S08" type="button">[S08]</button></div>
       </div>
-      <div>
-        <h3>Institutional</h3>
-        <ul><li>Market rules</li><li>Licensing</li><li>Organisational procedure</li></ul>
-        <p>Set by bodies with standing. Changed by procedure, slowly.</p>
+    </section>
+
+    <!-- ═══════════ 08 LEGIBILITY ═══════════ -->
+    <section class="chapter legibility">
+      <div class="chapter-title dark-title" data-tr="cut"><p class="chapter-num">08 / Legibility</p><h2>What if an institution<br><em>cannot see you?</em></h2></div>
+      <div class="suit-scene" data-tr="dissolve">
+        <p class="eyebrow">MTAWADA / field journal</p>
+        <h3>“We need to wear a suit for you to see us.”</h3>
+        <p>I first heard this as being about respectability. The harder idea was institutional language: reports, statistics, conferences, constitutions, maps, origin records, grant categories.</p>
+        <button class="source" data-source="S15" type="button">field source</button>
       </div>
-      <div>
-        <h3>Authoritative</h3>
-        <ul><li>Law</li><li>State regulation</li><li>Land classification</li><li>Compulsory decisions</li></ul>
-        <p>Binding whether or not you agree. Refusal has a different meaning here.</p>
+      <div class="legibility-chain" data-tr="note">
+        <div><b>WASTE PICKER</b><span>→ report / statistic</span></div>
+        <div><b>CARWODEPE</b><span>→ constitution / registration</span></div>
+        <div><b>COFFEE</b><span>→ origin / traceability</span></div>
+        <div><b>LAND</b><span>→ map / legal category</span></div>
+        <div><b>RESEARCHER</b><span>→ fundable grant category</span></div>
       </div>
-      <div>
-        <h3>External</h3>
-        <ul><li>Buyer standards</li><li>Donor conditions</li><li>Trade requirements</li><li>Traceability</li></ul>
-        <p>Arrives from outside the jurisdiction, and still has to be complied with.</p>
+      <p class="center-copy">Legibility can open access to resources <strong>and</strong> require people or products to reorganize themselves into forms institutions already recognize.</p>
+
+      <div class="conditions-grid" data-tr="cut">
+        <div><p class="eyebrow">Who made this the rule?</p><h3>Do not put a truck and a law in the same box.</h3></div>
+        <article><b>MATERIAL</b><span>road</span><span>storage</span><span>water</span><span>processing</span></article>
+        <article><b>INSTITUTIONAL</b><span>market rules</span><span>licensing</span><span>procedures</span></article>
+        <article><b>AUTHORITATIVE</b><span>law</span><span>land classification</span><span>state regulation</span></article>
+        <article><b>EXTERNAL</b><span>buyer standards</span><span>donor conditions</span><span>traceability</span></article>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- ══════════════════════════════ EXTERNAL RULES ══════════════════════════════ -->
-<section class="frame" aria-labelledby="ext-h">
-  <div class="wrap stack-lg">
-    <div class="rv">
-      <p class="eyebrow">External rules</p>
-      <h2 class="big" id="ext-h" style="max-width:24ch">Sometimes there is no person on the other side of the table.</h2>
-    </div>
-    <div class="cols cols--2">
-      <div class="rv rv-d1">
-        <p class="body">A storage requirement. A price that was decided somewhere else. A funding category that determines which research can exist. A traceability rule that decides whose coffee can be sold as what.</p>
-        <p class="big tom" style="margin-top:1.5rem">Who made the condition?</p>
-        <p class="body small muted">International power has to be attached to a concrete mechanism &mdash; a law, a buyer requirement, a funding condition, a trade regulation, a document somebody must produce. &ldquo;Global forces&rdquo; explains nothing on its own, and this site does not use it as atmosphere.</p>
+    <!-- ═══════════ 09 DEVELOPMENT ═══════════ -->
+    <section class="chapter development" id="development">
+      <div class="chapter-title" data-tr="note"><p class="chapter-num">09 / Development</p><h2>What problem are we<br><em>actually trying to solve?</em></h2></div>
+      <div class="definition-strip">
+        <article><p>CARWODEPE</p><h3>water · roads · electricity · less manual work · household change</h3></article>
+        <article><p>OPIO ALEX ONGOM</p><h3>tuition · books · technology · accommodation · jobs</h3></article>
+        <article><p>FARM OWNER</p><h3>processing · market viability · revenue</h3></article>
+        <article><p>PASTORALIST FIELD WINDOW</p><h3>land · mobility · continuity</h3></article>
+        <article><p>WASTE PICKERS</p><h3>recognition · economic security</h3></article>
       </div>
-      <div class="rv rv-d2">
-        <div class="reading">
-          <p class="reading__who">Reading &middot; Ponte</p>
-          <p class="reading__line">A protective reform can have unintended effects.</p>
-          <p class="reading__does">Which cuts both ways, and is the reason this chapter refuses its own easiest conclusion.<button class="cite" data-claim="c20">20</button></p>
-          <p class="reading__note">Editorial compression of the argument, not a quotation.</p>
-        </div>
-        <p class="body" style="margin-top:1.5rem">A contract is not automatically domination. It can also be the thing that removes uncertainty: a known price, a known buyer, a reason to invest in a crop that will not be sold for months. A standard can exclude, and a standard can also be what lets a producer reach a market at all.<button class="cite" data-claim="c27">27</button></p>
-        <p class="body small muted">This site tolerates that contradiction rather than resolving it, because the fieldwork did not resolve it either.</p>
+      <div class="not-same-question" data-tr="cut">THEY ARE NOT ANSWERING<br><em>THE SAME QUESTION.</em></div>
+      <div class="ongom-card" data-tr="note"><p class="eyebrow">One interlocutor portrait / not a national youth claim</p><h3>Same student-government title.<br>Different hierarchy of urgency.</h3><p>In my conversation with Opio Alex Ongom, the priorities were tuition, books, technology, accommodation, retention, employment and insecurity.</p><p>The point is not what Ugandan youth care about. It is how development priorities change when the immediate problem changes.</p></div>
+    </section>
+
+    <!-- ═══════════ 10 POSITIONALITY ═══════════ -->
+    <section class="chapter positionality">
+      <div class="pos-visual" data-tr="still">
+        <video muted loop playsinline preload="none" aria-label="Hyago walking with headphones during the trip"><source src="assets/video/hyago_walking.mp4" type="video/mp4" /></video>
+        <div><p class="chapter-num">10 / Positionality</p><h2>THE ONE HOLDING<br>THE RECORDER.</h2></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════ EDUCATION ══════════════════════════════ -->
-<section class="frame granite" aria-labelledby="ed-h">
-  <div class="wrap stack-lg">
-    <div class="rv">
-      <p class="eyebrow">One interlocutor</p>
-      <h2 class="huge" id="ed-h" style="max-width:18ch">Same job title. Different hierarchies of urgency.</h2>
-    </div>
-    <div class="cols cols--2 rv rv-d1">
-      <div>
-        <p class="eyebrow">What was on my list</p>
-        <p class="body">Representation. Consultation. Whether students were being heard in the places where decisions about them were made.</p>
+      <div class="pos-questions" data-words><span>Who invited me?</span><span>Who agreed to speak?</span><span>Who was introduced to me?</span><span>What did I misunderstand?</span><span>What could I verify later?</span><span>What remained impossible to verify?</span></div>
+      <p class="center-copy">Field-school access, English, a university affiliation and being read as foreign shaped which rooms opened and which people became visible to me. Positionality is not a confession. It is part of the method.</p>
+      <div class="unknown-wall" data-tr="silence">
+        <p class="eyebrow">What I did not ask</p>
+        <h3>WHO OWNED THE DALADALAS?</h3><h3>WHO PICKED THE COFFEE?</h3><h3>HOW WERE GUARDS HIRED?</h3><h3>WHAT WERE WORKERS PAID?</h3><h3>HOW DID FAILED COOPERATIVES DIFFER?</h3><h3>WHAT DID I NOTICE TOO LATE?</h3>
       </div>
-      <div>
-        <p class="eyebrow">What was on his</p>
-        <p class="body">Tuition. Books. Technology. Somewhere to live. Whether students stay enrolled at all. What happens after graduation. Safety.<button class="cite" data-claim="c28">28</button></p>
+    </section>
+
+    <!-- ═══════════ GALLERY ═══════════ -->
+    <section class="food-gallery" aria-label="Field food gallery" data-tr="contact">
+      <div class="gallery-title"><p class="eyebrow">What we ate</p><h2>Not every image needs an argument.</h2></div>
+      <div class="gallery-track">
+        <img src="assets/images/food_gallery_1.webp" alt="Meal photographed during the trip." loading="lazy" />
+        <img src="assets/images/food_gallery_2.webp" alt="Food stall photographed during the trip." loading="lazy" />
+        <img src="assets/images/food_gallery_3.webp" alt="Meal photographed during the trip." loading="lazy" />
+        <img src="assets/images/food_gallery_4.webp" alt="Meal photographed during the trip." loading="lazy" />
+        <img src="assets/images/food_gallery_5.webp" alt="Meal photographed during the trip." loading="lazy" />
       </div>
-    </div>
-    <p class="big rv" style="max-width:22ch">What is education supposed to lead to?</p>
-    <p class="body small muted rv" style="max-width:44rem">One conversation, one person, one institution. No claim is being made here about students, young people, or education in Uganda. The point is what two people in comparable roles found urgent, and that they were not ranking the same list.</p>
-  </div>
-</section>
+    </section>
 
-<!-- ══════════════════════════════ DEVELOPMENT ══════════════════════════════ -->
-<section class="frame" aria-labelledby="dev-h">
-  <div class="wrap stack-lg">
-    <div class="rv">
-      <p class="eyebrow">Development</p>
-      <h2 class="big" id="dev-h" style="max-width:26ch">Everyone I asked had a definition. None of them was vague. They just were not answering the same question.</h2>
-    </div>
-    <div class="defs rv rv-d1">
-      <div>
-        <h3>A women's collective</h3>
-        <p class="d">Water, a road, a machine &mdash; and a change in what happens inside the house.</p>
-        <p class="s">Material infrastructure, and household relations along with it.</p>
+    <!-- ═══════════ RETURN ═══════════ -->
+    <section class="return-tomato" data-tr="dissolve">
+      <div class="return-network" aria-hidden="true"><span>road</span><span>worker</span><span>market</span><span>buyer</span><span>storage</span><span>land</span><span>law</span><span>household</span><span>organization</span><span>truck</span><span>grant</span><span>research</span><span>documentation</span><span>history</span><div class="final-tomato">✦</div></div>
+      <div class="return-copy"><p>THE TOMATO<br>DIDN'T CHANGE.</p><h2>THE QUESTION DID.</h2><p class="thesis">Power in food systems is relational. The useful question is not simply who has power. It is what relationship I am looking at, what positions the actors occupy, and how history produced the options available to them.</p></div>
+    </section>
+
+    <!-- ═══════════ ENDING ═══════════ -->
+    <section class="ending">
+      <div class="montage" data-tr="contact">
+        <img src="assets/images/market_logistics.webp" alt="Market logistics." loading="lazy" />
+        <img src="assets/images/coffee_cherries.webp" alt="Coffee cherries." loading="lazy" />
+        <img src="assets/images/roadside.webp" alt="Roadside commerce." loading="lazy" />
+        <img src="assets/images/carwodepe_group.webp" alt="CARWODEPE field encounter." loading="lazy" />
+        <img src="assets/images/sketch_cover.webp" alt="Field sketchbook." loading="lazy" />
+        <img src="assets/images/landscape.webp" alt="Arusha landscape." loading="lazy" />
       </div>
-      <div>
-        <h3>A student representative</h3>
-        <p class="d">Getting through, and what the qualification is for afterwards.</p>
-        <p class="s">Education, capacity, employment.</p>
+      <div class="ending-grass"><img src="assets/images/hero_grass.webp" alt="Hyago lying on grass." loading="lazy" /><div><p>LESS CERTAINTY.<br>BETTER QUESTIONS.</p><h2>STILL LOOKING.</h2></div></div>
+    </section>
+
+    <!-- ═══════════ METHODS ═══════════ -->
+    <section class="methods" id="methods">
+      <div class="methods-head"><p class="eyebrow">Methods</p><h2>HOW I KNOW<br>WHAT I THINK I KNOW.</h2></div>
+      <div class="method-cards">
+        <article><b>● OBSERVED</b><p>What I directly saw or documented in the field.</p></article>
+        <article><b>◐ TOLD</b><p>What an interlocutor reported. A reported example stays that interlocutor's account.</p></article>
+        <article><b>↗ EXTERNAL EVIDENCE</b><p>Academic or institutional evidence used to test scale, mechanism and history.</p></article>
+        <article><b>≈ SYNTHESIS</b><p>An interpretation built by combining field material and external evidence.</p></article>
+        <article><b>? UNKNOWN</b><p>A gap this project does not pretend to close.</p></article>
       </div>
-      <div>
-        <h3>A farm owner</h3>
-        <p class="d">Processing on site, a viable market, revenue that survives the season.</p>
-        <p class="s">Enterprise viability.</p>
+      <div class="method-prose">
+        <article><b>Primary geography.</b><p>Tanzania is the main case. Northern Uganda is a smaller comparative field window. The sites were not sampled to represent either national food system.</p></article>
+        <article><b>Scale discipline.</b><p>Field encounters generate or test mechanisms. National and spatial claims come from external evidence, not from how often something came up in the field.</p></article>
+        <article><b>Authorship firewall.</b><p>First-person material whose authorship could not be established as mine was excluded. Exact quotations appear only where provenance was clear.</p></article>
+        <article><b>Visual provenance.</b><p>Every photograph and video here is real field media. They have only been cropped, resized and given subtle global tonal treatment. No face or scene was generatively altered, and nothing is stock.</p></article>
+        <article><b>The title.</b><p>“The Tomatoes Will Not Wait” is an editorial title written for this essay. It is not presented as a verbatim quotation from the field.</p></article>
+        <article><b>Map provenance.</b><p>Region boundaries are real geoBoundaries data. The boundary vintage predates the 2016 creation of Songwe Region, so Songwe sits inside the Mbeya polygon rather than being drawn separately.</p></article>
       </div>
-      <div>
-        <h3>A pastoralist</h3>
-        <p class="d">Land, the ability to move across it, continuity of a way of using it.</p>
-        <p class="s">Continuity, not transformation.</p>
+    </section>
+
+    <!-- ═══════════ SOURCES ═══════════ -->
+    <section class="sources-section" id="sources">
+      <div class="sources-head"><p class="eyebrow">Bibliography + evidence</p><h2>The research layer<br>under the film.</h2><p>Filter the references, or use the small source markers throughout the story to see what a claim rests on and what it does not establish.</p></div>
+      <div class="source-filters" role="group" aria-label="Filter bibliography">
+        <button class="filter active" data-filter="all" type="button">all</button><button class="filter" data-filter="food" type="button">food systems</button><button class="filter" data-filter="land" type="button">land</button><button class="filter" data-filter="coffee" type="button">coffee</button><button class="filter" data-filter="organization" type="button">organization</button><button class="filter" data-filter="uganda" type="button">Uganda</button><button class="filter" data-filter="methods" type="button">methods</button>
       </div>
-      <div>
-        <h3>A waste picker</h3>
-        <p class="d">Being recognised as doing work, and being able to rely on the income from it.</p>
-        <p class="s">Recognition and economic security.</p>
-      </div>
-    </div>
-    <p class="huge rv" style="max-width:20ch">They are not answering the same question.</p>
-    <p class="body rv" style="max-width:44rem">Which makes the real question not &ldquo;what is development&rdquo; but who gets to define the problem it is supposed to solve &mdash; and whose definition is the one that funding, policy and measurement end up shaped around.</p>
-  </div>
-</section>
+      <div class="bibliography" id="bibliography"></div>
+      <div class="download-row"><a href="assets/data/claim_manifest.csv">claim / evidence manifest</a><a href="assets/data/asset_manifest.csv">asset provenance manifest</a></div>
+    </section>
+  </main>
 
-<!-- ══════════════════════════════ POSITIONALITY ══════════════════════════════ -->
-<section class="frame dark" id="field" aria-labelledby="pos-h">
-  <div class="wrap stack-lg">
-    <div class="rv">
-      <p class="eyebrow">Field notes</p>
-      <h2 class="huge" id="pos-h" style="max-width:16ch">The one holding the recorder.</h2>
-    </div>
-    <div class="cols cols--wide-right">
-      <div class="rv rv-d1">
-        <figure>
-          <div class="media media--tall" data-asset="hyago-room">
-            <div class="plate">
-              <span class="plate__tag">Between days</span>
-              <p class="plate__line">Writing it down is already an interpretation.</p>
-              <p class="plate__foot"></p>
-            </div>
-          </div>
-          <figcaption data-caption="hyago-room"></figcaption>
-        </figure>
-      </div>
-      <div class="stack rv rv-d2">
-        <p class="body">Every encounter in this project was arranged. A field school opened the doors. English was the working language in most rooms. A foreign university affiliation preceded me into conversations and shaped what people thought I was there to collect.</p>
-        <p class="body">In some interactions I was read as <em class="term">mzungu</em> before I was read as anything else &mdash; a position I occupied in those rooms, which is not the same as a complete account of who I am or how I was received everywhere.</p>
-        <p class="body">This is not confession. It is the description of an instrument. The instrument had a shape, and the shape is in the data.</p>
-      </div>
-    </div>
-    <ul class="statuses rv" style="max-width:60rem">
-      <li><b>Who invited me?</b><span>Access was institutional before it was personal.</span></li>
-      <li><b>Who agreed to speak?</b><span>And who was never asked, because they were not the person I was introduced to.</span></li>
-      <li><b>What did I misunderstand?</b><span>The supermarket, for most of the first week.</span></li>
-      <li><b>What could I verify later?</b><span>Mechanisms, against published work. Not individual accounts.</span></li>
-      <li><b>What stayed unverifiable?</b><span>Most of what I was told about how things usually go.</span></li>
-    </ul>
-  </div>
-</section>
+  <footer>
+    <p><strong>The Tomatoes Will Not Wait</strong> · Hyago · Tanzania Field School 2026</p>
+    <p>Interactive field essay · Tanzania as primary case · northern Uganda as comparative field window</p>
+    <div class="soundtrack-refs"><span>Trip soundtrack references:</span><a href="https://open.spotify.com/track/3qaaPsFYzSb7OGUeXClpND" target="_blank" rel="noreferrer">Mtasubiri</a><a href="https://open.spotify.com/track/0NLebGDyFekhMcQKG7xfaP" target="_blank" rel="noreferrer">Ladyfingers</a></div>
+  </footer>
 
-<!-- ══════════════════════════════ WHAT I DID NOT ASK ══════════════════════════════ -->
-<section class="frame granite" aria-labelledby="na-h">
-  <div class="wrap">
-    <p class="eyebrow rv">Gaps</p>
-    <h2 class="big rv rv-d1" id="na-h" style="margin-bottom:2.5rem">What I did not ask.</h2>
-    <ul class="qlist" data-qlist>
-      <li>Who owned the daladalas?</li>
-      <li>Who picked the coffee?</li>
-      <li>How were the guards hired?</li>
-      <li>What were workers paid?</li>
-      <li>How did the failed cooperatives differ from the ones that held?</li>
-      <li>What was MVIWARUSHA's own origin story?</li>
-      <li>What did I notice too late?</li>
-    </ul>
-    <p class="body small muted rv" style="margin-top:2.5rem;max-width:44rem">These are not rhetorical. They are unanswered, and this site does not answer them, because answering them now would mean inventing the fieldwork that would have been required.</p>
-  </div>
-</section>
+  <aside class="source-drawer" id="sourceDrawer" aria-hidden="true" aria-label="Source details">
+    <button class="drawer-close" id="drawerClose" type="button" aria-label="Close source details">×</button>
+    <div id="drawerContent"></div>
+  </aside>
 
-<!-- ══════════════════════════════ RETURN TO TOMATO ══════════════════════════════ -->
-<section class="frame" aria-labelledby="ret-h">
-  <div class="wrap">
-    <p class="eyebrow rv">Back to where this started</p>
-    <h2 class="big rv rv-d1" id="ret-h" style="max-width:20ch;margin-bottom:2.5rem">At the beginning it looked like one product.</h2>
-    <ul class="words words--mixed rv rv-d2" data-words style="max-width:60rem">
-      <li>Road</li><li>Worker</li><li>Market</li><li>Buyer</li><li>Storage</li><li>Land</li><li>Law</li>
-      <li>Household</li><li>Organisation</li><li>Truck</li><li>Grant</li><li>Research</li><li>Documentation</li><li>History</li>
-    </ul>
-  </div>
-</section>
-
-<section class="break" aria-label="The turn">
-  <p class="break__q">The tomato didn't change.</p>
-  <p class="break__q tom">The question did.</p>
-  <p class="break__after">Power in food systems is relational. Everything above is the demonstration; this is just the sentence at the end of it.</p>
-</section>
-
-<!-- ══════════════════════════════ ENDING ══════════════════════════════ -->
-<section class="frame frame--tight" aria-label="Closing montage">
-  <div class="wrap">
-    <div class="montage rv">
-      <div class="media" data-asset="cooking"><div class="plate"><span class="plate__tag">Kitchen</span><p class="plate__line">Cooking.</p><p class="plate__foot"></p></div></div>
-      <div class="media" data-asset="msasani"><div class="plate"><span class="plate__tag">Dar es Salaam</span><p class="plate__line">Sellers.</p><p class="plate__foot"></p></div></div>
-      <div class="media" data-asset="road"><div class="plate"><span class="plate__tag">Between places</span><p class="plate__line">The road.</p><p class="plate__foot"></p></div></div>
-      <div class="media" data-asset="coffee-field"><div class="plate"><span class="plate__tag">Arusha region</span><p class="plate__line">Coffee.</p><p class="plate__foot"></p></div></div>
-      <div class="media" data-asset="bus"><div class="plate"><span class="plate__tag">Kampala to Gulu</span><p class="plate__line">The bus.</p><p class="plate__foot"></p></div></div>
-      <div class="media" data-asset="duka"><div class="plate"><span class="plate__tag">Dar es Salaam</span><p class="plate__line">The shop on the corner.</p><p class="plate__foot"></p></div></div>
-      <div class="media" data-asset="sketchbook-cover"><div class="plate" style="background:linear-gradient(150deg,#A85A3C,#6E3A26)"><span class="plate__tag">Notebook</span><p class="plate__line">The book it was all written in.</p><p class="plate__foot"></p></div></div>
-      <div class="media" data-asset="walk-headphones"><div class="plate"><span class="plate__tag">Walking</span><p class="plate__line">Headphones on.</p><p class="plate__foot"></p></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="endline" aria-label="Ending">
-  <div class="endline__media media media--fill media--plain" data-asset="ending-grass">
-    <div class="plate" style="background:linear-gradient(155deg,#5A6B52,#2E4436)">
-      <span class="plate__tag">Closing frame</span>
-      <p class="plate__line">Back on the grass.</p>
-      <p class="plate__foot"></p>
-    </div>
-  </div>
-  <div class="endline__in">
-    <p class="eyebrow eyebrow--light rv">And after all that</p>
-    <p class="endline__t rv rv-d1">Still<br>looking.</p>
-  </div>
-</section>
-
-<!-- ══════════════════════════════ METHODS ══════════════════════════════ -->
-<section class="frame frame--auto pearlbg" id="methods" aria-labelledby="me-h">
-  <div class="wrap stack-lg" style="padding-block:clamp(3rem,8vh,6rem)">
-    <div class="rv">
-      <p class="eyebrow">Methods</p>
-      <h2 class="huge" id="me-h" style="max-width:18ch">How I know what I think I know.</h2>
-    </div>
-    <div class="rv rv-d1">
-      <p class="eyebrow">Evidence statuses used throughout</p>
-      <ul class="statuses" id="status-list"></ul>
-    </div>
-    <div class="rv rv-d2">
-      <p class="eyebrow">The rules this project worked under</p>
-      <ul class="method__list">
-        <li>Tanzania is the primary case. Northern Uganda is a smaller comparative field window, present only where it tests or complicates a mechanism observed in Tanzania. It is not a second national case and the site is not built as a comparison between two countries.</li>
-        <li>Sites were not sampled to represent national food systems. An itinerary is not a sample, and this site never treats the sequence of places visited as evidence of frequency or typicality.</li>
-        <li>Field encounters generated and tested mechanisms. National-scale claims rest on external evidence, never on how often something came up in the field.</li>
-        <li>Presence, consultation, participation, representation, bargaining power and decision-making power are treated as six different things throughout, and are never used as synonyms for one another.</li>
-        <li>&ldquo;Farmer&rdquo; is never used as a single class position. Where the fieldwork could distinguish producer-seller, reseller, hired seller, wage worker, owner, processor or trader, it does. Where it could not, it says so.</li>
-        <li>Intermediaries are treated as performing functions the system requires and as potentially holding a stronger bargaining position. These are separate claims and the second was not measured here.</li>
-        <li>International influence is attached to a concrete mechanism &mdash; a law, a buyer requirement, a funding condition, a documentation requirement &mdash; or it is not asserted.</li>
-        <li>No statistic, price, quotation, date, labour arrangement or commodity route has been supplied where the record did not contain one. Where evidence is missing, the gap is shown rather than filled.</li>
-        <li>Material whose authorship could not be established as the author's own was excluded entirely rather than used as evidence.</li>
-        <li>Exact quotations appear only where provenance is verified. The editorial compressions of readings throughout this site are written for this site and are deliberately not set in quotation marks.</li>
-        <li><em class="term">The Tomatoes Will Not Wait</em> is an editorial title written for this project. It is not presented as a verbatim contemporaneous quotation.</li>
-        <li>Documentary photographs and video are real field material only. Where a needed image does not exist, this site uses typography, diagram or negative space, and never a generated or substituted photograph.</li>
-      </ul>
-    </div>
-    <div class="rv">
-      <p class="body" style="max-width:44rem">None of this is an apology. The limits are part of the argument: a project about who is in a position to make claims should be precise about the position from which it is making its own.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════ SOURCES ══════════════════════════════ -->
-<section class="frame frame--auto" id="sources" aria-labelledby="so-h">
-  <div class="wrap stack-lg" style="padding-block:clamp(3rem,8vh,6rem)">
-    <div class="rv">
-      <p class="eyebrow">Sources</p>
-      <h2 class="huge" id="so-h" style="max-width:18ch">The readings, and where each one is doing work.</h2>
-    </div>
-    <div class="rv rv-d1">
-      <div class="filters" id="filters" role="group" aria-label="Filter sources by topic"></div>
-      <ul class="reflist" id="reflist"></ul>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="colophon">
-  <div class="wrap">
-    <p class="eyebrow eyebrow--light">Colophon</p>
-    <p class="small">An interactive documentary essay by Hyago. Tanzania as the primary case; northern Uganda as a comparative field window.</p>
-    <p class="small">Region boundaries from geoBoundaries (gbOpen), Tanzania ADM1, simplified and further generalised for display. The boundary vintage used here predates the 2016 creation of Songwe Region; Songwe is drawn within Mbeya rather than shown separately, and the map says so rather than implying a boundary it does not have.</p>
-    <p class="small"><a href="#top">Back to the beginning</a></p>
-  </div>
-</footer>
-
-<!-- ══════════════════════════════ DRAWER ══════════════════════════════ -->
-<aside class="drawer" id="drawer" role="dialog" aria-live="polite" aria-label="Source and claim detail">
-  <div class="drawer__in">
-    <button class="drawer__close" id="drawer-close" type="button" aria-label="Close">&times;</button>
-    <div id="drawer-body"></div>
-  </div>
-</aside>
-
-<audio id="track" loop preload="none"></audio>
-
-<script src="app.js"></script>
+  <audio id="soundtrack" loop preload="none" data-src="assets/audio/opening_music.mp3" data-available="false"></audio>
+  <script src="sources.js"></script>
+  <script src="app.js" defer></script>
 </body>
 </html>

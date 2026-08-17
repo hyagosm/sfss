@@ -1,0 +1,39 @@
+asset_id,original_filename,web_filename,type,scene,caption,publication_status,provenance_note
+hero_grass,WhatsApp Image 2026-08-16 at 20.23.18.jpeg,hero_grass.webp,image,Opening / ending,Hyago lying on grass,user-confirmed publishable,No face/scene alteration; designed around negative space.
+sketch_cover,WhatsApp Image 2026-08-16 at 14.48.00 (1).jpeg,sketch_cover.webp,image,Sketchbook / methods,Physical field sketchbook cover,user-confirmed publishable,Real notebook; no fabricated handwriting.
+sketch_open,WhatsApp Image 2026-08-16 at 14.48.00 (2).jpeg,sketch_open.webp,image,Land / sketchbook,May 28 real notes,user-confirmed publishable,Use only legible real phrases visible on page.
+plate,PXL_20260511_104252296.jpg,plate.webp,image,Access,Field meal / plate,user-confirmed publishable,Atmospheric object; not representative diet evidence.
+supermarket,PXL_20260514_114926495.jpg,supermarket.webp,image,Access,Supermarket coffee shelf,user-confirmed publishable,Pair with journal + Wegerif; not national consumption evidence.
+coffee_bag,PXL_20260514_121738853.jpg,coffee_bag.webp,image,Access → coffee,Packaged coffee in supermarket,user-confirmed publishable,Do not infer supply chain from product alone.
+food_prep,PXL_20260521_052517309.jpg,food_prep.webp,image,Access / care,Food preparation detail,user-confirmed publishable,Atmospheric.
+bananas,PXL_20260521_060006130.jpg,bananas.webp,image,Movement,Bananas/plantains in market,user-confirmed publishable,Object/materiality only.
+market_logistics,PXL_20260521_060732117.jpg,market_logistics.webp,image,Movement / market position,Dense market logistics,user-confirmed publishable,Shows material movement; not bargaining power by itself.
+org_encounter,PXL_20260527_142145442.TS-000.jpg,org_encounter.webp,image,Organization / legibility,Organizational field encounter,user-confirmed publishable,Do not identify organization/person solely from filename/date.
+market_inside,PXL_20260527_152845089.jpg,market_inside.webp,image,Market position,Covered market interior,user-confirmed publishable,Exact market label kept cautious unless independently confirmed.
+koffeekat_sign,PXL_20260602_114328420.jpg,koffeekat_sign.webp,image,Coffee,Koffeekat sign,user-confirmed publishable,Literal field waypoint.
+coffee_detail,PXL_20260602_115015194.jpg,coffee_detail.webp,image,Coffee,Coffee field detail,user-confirmed publishable,Exact object caption kept generic.
+coffee_cherries,PXL_20260602_115159958.jpg,coffee_cherries.webp,image,Coffee,Coffee plant/cherries,user-confirmed publishable,No production-method inference from image.
+bus_terminal,PXL_20260608_063628604.jpg,bus_terminal.webp,image,Comparative field window,Bus terminal,user-confirmed publishable,Road-movement transition.
+roadside,PXL_20260608_121015893.jpg,roadside.webp,image,Movement comparison,Roadside commerce through bus window,user-confirmed publishable,"One observed roadside scene, not national market structure."
+collins,PXL_20260609_094832041.TS-000.MP.jpg,collins.webp,image,Conditions,Gulu University conversation,user-confirmed publishable,Person name not embedded in photo caption unless separately confirmed.
+gulu_coffee,PXL_20260610_083948788.jpg,gulu_coffee.webp,image,Gulu farm,Young coffee plant,user-confirmed publishable,Do not infer variety/yield/climate impact visually.
+poultry,PXL_20260610_090500579.jpg,poultry.webp,image,Gulu farm,Poultry / diversification,user-confirmed publishable,Field window.
+field,PXL_20260610_103903934.jpg,field.webp,image,Gulu farm / labour,Person in tilled field,user-confirmed publishable,Do not infer worker status from appearance.
+homestead,PXL_20260610_145646192.jpg,homestead.webp,image,CARWODEPE,Homestead establishing frame,user-confirmed publishable,Not generalized rural-Uganda image.
+carwodepe_group,PXL_20260610_153011775.jpg,carwodepe_group.webp,image,CARWODEPE,Hyago with women’s collective,user-confirmed publishable,Local group account only.
+otto,PXL_20260611_084459608.MP.jpg,otto.webp,image,Land comparison,Gulu Institute conversation,user-confirmed publishable,Person name not embedded in photo caption unless separately confirmed.
+landscape,DSC_0373.JPG,landscape.webp,image,Transitions / ending,Arusha landscape,user-confirmed publishable,Atmospheric.
+hyago_plant,DSC_0506.JPG,hyago_plant.webp,image,Hyago / ending,Hyago holding a plant,user-confirmed publishable,"Personal continuity, not evidence."
+pasture,IMG_20260523_160148.jpg,pasture.webp,image,Land,Pasture/livestock field scene,user-confirmed publishable,Exact site kept cautious; not all Maasai/pastoralism.
+coffee_processing,WhatsApp Image 2026-08-16 at 15.24.56.jpeg,coffee_processing.webp,image,Coffee,Hyago at coffee-processing equipment,user-confirmed publishable,No face/scene alteration.
+food_gallery_1,WhatsApp Image 2026-08-16 at 15.25.25.jpeg,food_gallery_1.webp,image,Gallery,Field image,user-confirmed publishable,Use atmospherically; exact labels require provenance.
+food_gallery_2,WhatsApp Image 2026-08-16 at 15.25.25 (1).jpeg,food_gallery_2.webp,image,Gallery,Field image,user-confirmed publishable,Use atmospherically; exact labels require provenance.
+food_gallery_3,WhatsApp Image 2026-08-16 at 15.25.26.jpeg,food_gallery_3.webp,image,Gallery,Field image,user-confirmed publishable,Use atmospherically; exact labels require provenance.
+food_gallery_4,WhatsApp Image 2026-08-16 at 15.25.26 (1).jpeg,food_gallery_4.webp,image,Gallery,Field image,user-confirmed publishable,Use atmospherically; exact labels require provenance.
+food_gallery_5,WhatsApp Image 2026-08-16 at 15.25.26 (2).jpeg,food_gallery_5.webp,image,Gallery,Field image,user-confirmed publishable,Use atmospherically; exact labels require provenance.
+hyago_walking,IMG_6602.MP4,hyago_walking.mp4,video,Opening / ending,Hyago walking with headphones,user-confirmed publishable,Short moving photograph.
+hyago_coffee_field,IMG_6614.MP4,hyago_coffee_field.mp4,video,Coffee,Hyago among coffee plants,user-confirmed publishable,Short moving photograph.
+hyago_room,IMG_6682.MP4,hyago_room.mp4,video,Positionality / ending,Hyago with laptop in room,user-confirmed publishable,Human fieldwork beat.
+cooking,PXL_20260521_074015193 (1).mp4,cooking.mp4,video,Access / care,Hyago cooking with women,user-confirmed publishable,Do not narrate beyond verified context.
+grinding,PXL_20260610_150444929.mp4,grinding.mp4,video,CARWODEPE,Manual grinding,user-confirmed publishable,Local field window; not generalized rural labour.
+field_film,Hyago WhatsApp OGGs + selected supplied media,field_film.mp4,video,Embedded film,Edited short field film,user-confirmed publishable,Voice excerpts cut only at detected natural pauses; no synthetic voice.

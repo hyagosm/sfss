@@ -1,180 +1,218 @@
-{
-  "about": "Reading index. Each entry records the reading, what it does to the argument, and the scenes it is doing work in. The 'paraphrase' field is an editorial compression written for this site — it is not a quotation and is never displayed inside quotation marks. The 'citation' field carries a formal reference string only where that string has been verified against the project's reference corpus; where it is empty the site displays the entry without inventing one.",
-  "filters": ["FOOD SYSTEMS", "LAND", "COFFEE", "DEVELOPMENT", "ORGANIZATION", "TANZANIA", "UGANDA", "METHODS"],
-  "readings": [
-    {
-      "id": "wegerif",
-      "author": "Wegerif",
-      "descriptor": "On the food system that supplies Dar es Salaam, and on reading distributed provisioning as a system in its own right rather than as an absence of one.",
-      "paraphrase": "The parts need each other.",
-      "does": "Changes the interpretation of the opening scene. Turns an apparent lack of centralisation into an object of analysis.",
-      "tags": ["FOOD SYSTEMS", "TANZANIA"],
-      "scenes": ["Access", "Market position"],
-      "citation": "",
-      "verified": false
-    },
-    {
-      "id": "smit",
-      "author": "Smit",
-      "descriptor": "On urban food systems in African cities and the limits of sorting food economies into formal and informal.",
-      "paraphrase": "It is not simply formal versus informal.",
-      "does": "Blocks the supermarket-bad / street-good reflex before it can form.",
-      "tags": ["FOOD SYSTEMS", "DEVELOPMENT"],
-      "scenes": ["Access"],
-      "citation": "",
-      "verified": false
-    },
-    {
-      "id": "martiniello-nyamsenda",
-      "author": "Martiniello and Nyamsenda",
-      "descriptor": "On agrarian organisation, labour and rural politics in Tanzania, and on asking who an organisation actually belongs to.",
-      "paraphrase": "Whose organisation is it?",
-      "does": "Turns the organisation chapter from a question about capacity into a question about ownership and origin.",
-      "tags": ["ORGANIZATION", "TANZANIA"],
-      "scenes": ["Organization", "Legibility"],
-      "citation": "",
-      "verified": false
-    },
-    {
-      "id": "laltaika",
-      "author": "Laltaika",
-      "descriptor": "On pastoralist and indigenous land rights in Tanzania, and on what village land categories do to mobile land use.",
-      "paraphrase": "The village has edges.",
-      "does": "Supplies the mechanism under the land scene: a boundary is not neutral once movement is what land is for.",
-      "tags": ["LAND", "TANZANIA"],
-      "scenes": ["Land", "Conditions"],
-      "citation": "",
-      "verified": false
-    },
-    {
-      "id": "duveskog",
-      "author": "Duveskog",
-      "descriptor": "On farmer field schools and participatory learning in East Africa, and on what participation has to change before it counts.",
-      "paraphrase": "Participation matters when it changes actors' capacity to define and act on problems.",
-      "does": "Separates training from bargaining. Keeps the organisation chapter from resolving too comfortably.",
-      "tags": ["ORGANIZATION", "DEVELOPMENT", "METHODS"],
-      "scenes": ["Organization", "Development"],
-      "citation": "",
-      "verified": false
-    },
-    {
-      "id": "ponte",
-      "author": "Ponte",
-      "descriptor": "On coffee value chains and on Tanzania's coffee marketing reforms and their consequences.",
-      "paraphrase": "A protective reform can have unintended effects.",
-      "does": "Prevents the coffee chapter from treating regulation as either rescue or domination.",
-      "tags": ["COFFEE", "TANZANIA", "DEVELOPMENT"],
-      "scenes": ["Coffee", "Conditions", "External rules"],
-      "citation": "",
-      "verified": false
-    },
-    {
-      "id": "tcb",
-      "author": "Tanzania Coffee Board",
-      "descriptor": "Sector body material identifying coffee production geography and the auction and zone structure through which the sector organises market access.",
-      "paraphrase": "",
-      "does": "Supplies both map layers: where the sector locates production, and how it organises market geography.",
-      "tags": ["COFFEE", "TANZANIA"],
-      "scenes": ["Coffee map"],
-      "citation": "",
-      "verified": false,
-      "kind": "institutional"
-    },
-    {
-      "id": "wfp",
-      "author": "World Food Programme",
-      "descriptor": "Institutional evidence on post-harvest loss, storage and market access constraints for smallholder producers.",
-      "paraphrase": "",
-      "does": "External evidence behind the movement chapter. Keeps one tomato account from carrying a national claim.",
-      "tags": ["FOOD SYSTEMS", "DEVELOPMENT"],
-      "scenes": ["Movement"],
-      "citation": "",
-      "verified": false,
-      "kind": "institutional"
-    },
-    {
-      "id": "hakiardhi",
-      "author": "HakiArdhi",
-      "descriptor": "Land rights research and advocacy organisation encountered in the field.",
-      "paraphrase": "",
-      "does": "Field interlocutor. Source of the tomato account and of framing on land.",
-      "tags": ["LAND", "TANZANIA"],
-      "scenes": ["Movement", "Land"],
-      "citation": "",
-      "verified": false,
-      "kind": "field"
-    },
-    {
-      "id": "mviwata",
-      "author": "MVIWATA",
-      "descriptor": "National network of smallholder farmer groups in Tanzania. Literature on its formation, its market interventions and collective storage.",
-      "paraphrase": "",
-      "does": "Supplies the crop-bank example: storage and aggregation as an attempt to change the ability to wait.",
-      "tags": ["ORGANIZATION", "TANZANIA"],
-      "scenes": ["Organization"],
-      "citation": "",
-      "verified": false,
-      "kind": "field"
-    },
-    {
-      "id": "recoda",
-      "author": "RECODA",
-      "descriptor": "Rural development organisation encountered in northern Tanzania.",
-      "paraphrase": "",
-      "does": "Field window on training, method and rural extension.",
-      "tags": ["ORGANIZATION", "DEVELOPMENT", "TANZANIA"],
-      "scenes": ["Organization"],
-      "citation": "",
-      "verified": false,
-      "kind": "field"
-    },
-    {
-      "id": "mviwarusha",
-      "author": "MVIWARUSHA",
-      "descriptor": "Regional farmer organisation encountered in Arusha.",
-      "paraphrase": "",
-      "does": "Field window on regional farmer organisation. Its own origin story was not established in the fieldwork.",
-      "tags": ["ORGANIZATION", "TANZANIA"],
-      "scenes": ["Organization", "What I did not ask"],
-      "citation": "",
-      "verified": false,
-      "kind": "field"
-    },
-    {
-      "id": "mtawada",
-      "author": "MTAWADA",
-      "descriptor": "Waste pickers' organisation encountered in Dar es Salaam.",
-      "paraphrase": "",
-      "does": "Opens the legibility chapter: recognition as a condition of access.",
-      "tags": ["ORGANIZATION", "TANZANIA"],
-      "scenes": ["Legibility"],
-      "citation": "",
-      "verified": false,
-      "kind": "field"
-    },
-    {
-      "id": "carwodepe",
-      "author": "CARWODEPE",
-      "descriptor": "Women's collective encountered in northern Uganda. Fifty-two members across six villages.",
-      "paraphrase": "",
-      "does": "Field window where development becomes material, and where household relations reappear inside collective control.",
-      "tags": ["DEVELOPMENT", "ORGANIZATION", "UGANDA"],
-      "scenes": ["Carwodepe", "Development"],
-      "citation": "",
-      "verified": false,
-      "kind": "field"
-    }
-  ],
-  "policy_anchors": [
-    { "id": "arusha-declaration", "label": "Arusha Declaration", "year": "1967", "country": "Tanzania", "note": "Sets the policy frame of Ujamaa and state-led rural reorganisation." },
-    { "id": "villagization", "label": "Villagisation", "year": "1970s", "country": "Tanzania", "note": "Rural populations resettled into planned villages. The village becomes an administrative unit with edges." },
-    { "id": "coop-abolition", "label": "Cooperative unions abolished, then reinstated", "year": "1976 / 1982", "country": "Tanzania", "note": "Cooperative structure is not a continuous inheritance. It was dismantled and rebuilt by policy." },
-    { "id": "liberalisation", "label": "Market liberalisation", "year": "late 1980s onward", "country": "Tanzania", "note": "The institutional context in which independent farmer networks such as MVIWATA formed." },
-    { "id": "land-policy", "label": "National Land Policy", "year": "1995", "country": "Tanzania", "note": "Frames the land legislation that follows." },
-    { "id": "land-acts", "label": "Land Act and Village Land Act", "year": "1999", "country": "Tanzania", "note": "Establish land categories and the legal machinery for classifying and administering village land." },
-    { "id": "tz-no-equiv", "label": "No equivalent", "year": "—", "country": "Tanzania", "none": true, "note": "There is no Tanzanian counterpart to northern Uganda's war and displacement, and inventing a parallel here would be the whole error this project is trying to avoid." },
-    { "id": "ug-no-equiv", "label": "No equivalent", "year": "—", "country": "Uganda", "none": true, "note": "Ujamaa and villagisation have no northern Ugandan counterpart. The columns are not two versions of one history." },
-    { "id": "northern-uganda-conflict", "label": "Conflict and mass displacement in northern Uganda", "year": "late 1980s to mid-2000s", "country": "Uganda", "note": "Population displaced from land for an extended period." },
-    { "id": "return-contestation", "label": "Return, land contestation and commercialisation", "year": "mid-2000s onward", "country": "Uganda", "note": "Return to land does not restore an uncontested claim to it." }
-  ]
-}
+[
+  {
+    "id": "S01",
+    "short": "Wegerif 2017",
+    "author": "Marc C. A. Wegerif",
+    "year": 2017,
+    "title": "Feeding Dar es Salaam: A symbiotic food system perspective",
+    "type": "doctoral dissertation",
+    "pages": "63–64; 245",
+    "supports": "Distributed provisioning, small-quantity purchasing, credit/proximity, and interdependence among many actors.",
+    "used_in": [
+      "Access",
+      "Dar provisioning",
+      "Intermediaries"
+    ],
+    "url": "https://doi.org/10.18174/414390"
+  },
+  {
+    "id": "S02",
+    "short": "Wegerif & Wiskerke 2017",
+    "author": "Marc C. A. Wegerif & Johannes S. C. Wiskerke",
+    "year": 2017,
+    "title": "Exploring the staple foodscape of Dar es Salaam",
+    "type": "scholarly article",
+    "pages": "5; 10–11",
+    "supports": "Selected traced staple-food geographies connecting production/assembly areas to Dar; not a current census or quantitative flow map.",
+    "used_in": [
+      "Dar provisioning map"
+    ]
+  },
+  {
+    "id": "S03",
+    "short": "WFP 2021",
+    "author": "World Food Programme",
+    "year": 2021,
+    "title": "Food Systems in Tanzania: Investing in Distribution to Trigger Systemic Change",
+    "type": "institutional report",
+    "pages": "19; 20–23; 57–65",
+    "supports": "Transport time, rural connectivity, post-harvest loss mechanisms and classified-road spatial analysis; model scenarios are not observed causal outcomes.",
+    "used_in": [
+      "Tomatoes and movement",
+      "Roads"
+    ],
+    "url": "https://www.wfp.org/publications/2021-tanzanias-food-systems-investing-distribution-systemic-change"
+  },
+  {
+    "id": "S04",
+    "short": "Martiniello & Nyamsenda 2018",
+    "author": "Giuliano Martiniello & Sabatho Nyamsenda",
+    "year": 2018,
+    "title": "Agrarian Movements in the Neoliberal Era: The Case of MVIWATA in Tanzania",
+    "type": "scholarly article",
+    "pages": "8–10; 16",
+    "supports": "Tanzanian cooperative/agrarian movement history, donor/project dependence, and contrasts between self-organized and externally shaped farmer organization.",
+    "used_in": [
+      "Organization",
+      "History"
+    ],
+    "url": "https://doi.org/10.1177/2277976018779860"
+  },
+  {
+    "id": "S05",
+    "short": "Duveskog 2013",
+    "author": "Deborah Duveskog",
+    "year": 2013,
+    "title": "Farmer field schools as a transformative learning space in the rural African setting",
+    "type": "doctoral thesis",
+    "pages": "56–58",
+    "supports": "Agency depends on resources and opportunity structures; learning/participation does not automatically become control.",
+    "used_in": [
+      "Organization",
+      "CARWODEPE",
+      "Legibility"
+    ]
+  },
+  {
+    "id": "S06",
+    "short": "Maghimbi, Lokina & Senga 2011",
+    "author": "Sam Maghimbi, Razack B. Lokina & Mathew A. Senga",
+    "year": 2011,
+    "title": "The agrarian question in Tanzania? A state of the art paper",
+    "type": "research report",
+    "pages": "27–29; 50–51; 57",
+    "supports": "Villagization, Tanzanian land-law history, continuing state authority and pastoral/customary land questions.",
+    "used_in": [
+      "Land",
+      "Minimal policy map"
+    ]
+  },
+  {
+    "id": "S07",
+    "short": "Laltaika 2026",
+    "author": "Elifuraha Laltaika",
+    "year": 2026,
+    "title": "Protection of pastoralists’ collective land rights in Tanzania: A review of institutional hurdles",
+    "type": "scholarly article",
+    "pages": "129–151",
+    "supports": "Institutional hurdles around collective pastoral land rights and mobility.",
+    "used_in": [
+      "Land"
+    ],
+    "url": "https://doi.org/10.3828/whpnp.63904085203745"
+  },
+  {
+    "id": "S08",
+    "short": "Martiniello 2017",
+    "author": "Giuliano Martiniello",
+    "year": 2017,
+    "title": "Agrarian politics and land struggles in Northern Uganda",
+    "type": "scholarly article",
+    "pages": "408–409; 411–416",
+    "supports": "Post-war displacement, customary land, commercialization, internal differentiation and land struggles in northern Uganda.",
+    "used_in": [
+      "Land comparison",
+      "CARWODEPE context"
+    ],
+    "url": "https://doi.org/10.1093/cdj/bsx027"
+  },
+  {
+    "id": "S09",
+    "short": "TCB Annual Report 2022",
+    "author": "Tanzania Coffee Board",
+    "year": 2022,
+    "title": "Tanzania Coffee Board Annual Report 2022",
+    "type": "official sector report",
+    "pages": "9; 11; 15–16",
+    "supports": "Auction-zone architecture, 2018 marketing reform description, local processing/value-addition priorities, certification and traceability requirements.",
+    "used_in": [
+      "Coffee map",
+      "Coffee functions"
+    ],
+    "url": "https://www.coffee.go.tz/publications/reports"
+  },
+  {
+    "id": "S10",
+    "short": "TCB coffee geography",
+    "author": "Tanzania Coffee Board",
+    "year": 2021,
+    "title": "National Coffee Industry Strategy / official growing-region material",
+    "type": "official sector source",
+    "pages": "categorical production geography",
+    "supports": "Official categorical description of major Arabica geography and western/Robusta geography; no regional production-intensity choropleth is shown.",
+    "used_in": [
+      "Coffee map"
+    ],
+    "url": "https://www.coffee.go.tz/pages/growing-regions"
+  },
+  {
+    "id": "S11",
+    "short": "Ponte et al. 2026",
+    "author": "Stefano Ponte, P. Silvano, N. Kasongi, J. Grabs & D. Mwalutolo",
+    "year": 2026,
+    "title": "The changing features of governance in agro-food value chains: How climate change and domestic regulation are reshaping the Tanzanian coffee industry",
+    "type": "scholarly article",
+    "pages": "389–423",
+    "supports": "Coffee governance, buyer-driven value-chain questions and possible unintended effects of domestic regulation; used cautiously alongside field encounters.",
+    "used_in": [
+      "Coffee value"
+    ],
+    "url": "https://doi.org/10.1057/s41287-025-00728-2"
+  },
+  {
+    "id": "S12",
+    "short": "Smit 2016",
+    "author": "Warren Smit",
+    "year": 2016,
+    "title": "Urban governance and urban food systems in Africa: Examining the linkages",
+    "type": "scholarly article",
+    "pages": "80–86",
+    "supports": "Urban food systems, governance and infrastructure; complicates a simple formal/informal binary.",
+    "used_in": [
+      "Markets",
+      "Infrastructure"
+    ],
+    "url": "https://doi.org/10.1016/j.cities.2016.05.001"
+  },
+  {
+    "id": "S13",
+    "short": "Bernstein & Oya 2014",
+    "author": "Henry Bernstein & Carlos Oya",
+    "year": 2014,
+    "title": "Rural futures: How much should markets rule?",
+    "type": "IIED working paper",
+    "pages": "project reading",
+    "supports": "Actors enter markets from unequal positions; market participation alone says little about bargaining position.",
+    "used_in": [
+      "Market position"
+    ]
+  },
+  {
+    "id": "S14",
+    "short": "Shivji 2026",
+    "author": "Issa G. Shivji",
+    "year": 2026,
+    "title": "Reclaiming the sovereignty of the small producer on land: A possible political agenda",
+    "type": "scholarly article",
+    "pages": "60–70",
+    "supports": "Ownership versus effective control and political questions around small-producer sovereignty.",
+    "used_in": [
+      "Tomatoes",
+      "Land"
+    ],
+    "url": "https://doi.org/10.1177/22779760251412978"
+  },
+  {
+    "id": "S15",
+    "short": "Hyago final journals",
+    "author": "Hyago",
+    "year": 2026,
+    "title": "Final field journals, Tanzania and northern Uganda",
+    "type": "field writing",
+    "pages": "dated entries May 14–June 11",
+    "supports": "Scenes, first-person interpretation, questions, uncertainty and positionality. Field notes are windows, not national samples.",
+    "used_in": [
+      "Throughout"
+    ]
+  }
+]

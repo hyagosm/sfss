@@ -1,0 +1,226 @@
+[
+  {
+    "id": "hero_grass",
+    "original": "WhatsApp Image 2026-08-16 at 20.23.18.jpeg",
+    "web": "hero_grass.webp",
+    "width": 1319,
+    "height": 989
+  },
+  {
+    "id": "sketch_cover",
+    "original": "WhatsApp Image 2026-08-16 at 14.48.00 (1).jpeg",
+    "web": "sketch_cover.webp",
+    "width": 960,
+    "height": 1280
+  },
+  {
+    "id": "sketch_open",
+    "original": "WhatsApp Image 2026-08-16 at 14.48.00 (2).jpeg",
+    "web": "sketch_open.webp",
+    "width": 1536,
+    "height": 2048
+  },
+  {
+    "id": "plate",
+    "original": "PXL_20260511_104252296.jpg",
+    "web": "plate.webp",
+    "width": 1800,
+    "height": 2400
+  },
+  {
+    "id": "supermarket",
+    "original": "PXL_20260514_114926495.jpg",
+    "web": "supermarket.webp",
+    "width": 1800,
+    "height": 2400
+  },
+  {
+    "id": "coffee_bag",
+    "original": "PXL_20260514_121738853.jpg",
+    "web": "coffee_bag.webp",
+    "width": 1800,
+    "height": 2400
+  },
+  {
+    "id": "food_prep",
+    "original": "PXL_20260521_052517309.jpg",
+    "web": "food_prep.webp",
+    "width": 1800,
+    "height": 2400
+  },
+  {
+    "id": "bananas",
+    "original": "PXL_20260521_060006130.jpg",
+    "web": "bananas.webp",
+    "width": 1800,
+    "height": 2400
+  },
+  {
+    "id": "market_logistics",
+    "original": "PXL_20260521_060732117.jpg",
+    "web": "market_logistics.webp",
+    "width": 1800,
+    "height": 2400
+  },
+  {
+    "id": "org_encounter",
+    "original": "PXL_20260527_142145442.TS-000.jpg",
+    "web": "org_encounter.webp",
+    "width": 1800,
+    "height": 2400
+  },
+  {
+    "id": "market_inside",
+    "original": "PXL_20260527_152845089.jpg",
+    "web": "market_inside.webp",
+    "width": 1800,
+    "height": 2400
+  },
+  {
+    "id": "koffeekat_sign",
+    "original": "PXL_20260602_114328420.jpg",
+    "web": "koffeekat_sign.webp",
+    "width": 1800,
+    "height": 2400
+  },
+  {
+    "id": "coffee_detail",
+    "original": "PXL_20260602_115015194.jpg",
+    "web": "coffee_detail.webp",
+    "width": 1800,
+    "height": 2400
+  },
+  {
+    "id": "coffee_cherries",
+    "original": "PXL_20260602_115159958.jpg",
+    "web": "coffee_cherries.webp",
+    "width": 1800,
+    "height": 2400
+  },
+  {
+    "id": "bus_terminal",
+    "original": "PXL_20260608_063628604.jpg",
+    "web": "bus_terminal.webp",
+    "width": 1800,
+    "height": 2400
+  },
+  {
+    "id": "roadside",
+    "original": "PXL_20260608_121015893.jpg",
+    "web": "roadside.webp",
+    "width": 1600,
+    "height": 2133
+  },
+  {
+    "id": "collins",
+    "original": "PXL_20260609_094832041.TS-000.MP.jpg",
+    "web": "collins.webp",
+    "width": 1600,
+    "height": 2133
+  },
+  {
+    "id": "gulu_coffee",
+    "original": "PXL_20260610_083948788.jpg",
+    "web": "gulu_coffee.webp",
+    "width": 1600,
+    "height": 2133
+  },
+  {
+    "id": "poultry",
+    "original": "PXL_20260610_090500579.jpg",
+    "web": "poultry.webp",
+    "width": 1600,
+    "height": 2133
+  },
+  {
+    "id": "field",
+    "original": "PXL_20260610_103903934.jpg",
+    "web": "field.webp",
+    "width": 1600,
+    "height": 2133
+  },
+  {
+    "id": "homestead",
+    "original": "PXL_20260610_145646192.jpg",
+    "web": "homestead.webp",
+    "width": 1600,
+    "height": 2133
+  },
+  {
+    "id": "carwodepe_group",
+    "original": "PXL_20260610_153011775.jpg",
+    "web": "carwodepe_group.webp",
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "id": "otto",
+    "original": "PXL_20260611_084459608.MP.jpg",
+    "web": "otto.webp",
+    "width": 1600,
+    "height": 2133
+  },
+  {
+    "id": "landscape",
+    "original": "DSC_0373.JPG",
+    "web": "landscape.webp",
+    "width": 1600,
+    "height": 1059
+  },
+  {
+    "id": "hyago_plant",
+    "original": "DSC_0506.JPG",
+    "web": "hyago_plant.webp",
+    "width": 1600,
+    "height": 1059
+  },
+  {
+    "id": "pasture",
+    "original": "IMG_20260523_160148.jpg",
+    "web": "pasture.webp",
+    "width": 1600,
+    "height": 1200
+  },
+  {
+    "id": "coffee_processing",
+    "original": "WhatsApp Image 2026-08-16 at 15.24.56.jpeg",
+    "web": "coffee_processing.webp",
+    "width": 1200,
+    "height": 1600
+  },
+  {
+    "id": "food_gallery_1",
+    "original": "WhatsApp Image 2026-08-16 at 15.25.25.jpeg",
+    "web": "food_gallery_1.webp",
+    "width": 900,
+    "height": 1600
+  },
+  {
+    "id": "food_gallery_2",
+    "original": "WhatsApp Image 2026-08-16 at 15.25.25 (1).jpeg",
+    "web": "food_gallery_2.webp",
+    "width": 900,
+    "height": 1600
+  },
+  {
+    "id": "food_gallery_3",
+    "original": "WhatsApp Image 2026-08-16 at 15.25.26.jpeg",
+    "web": "food_gallery_3.webp",
+    "width": 1170,
+    "height": 1560
+  },
+  {
+    "id": "food_gallery_4",
+    "original": "WhatsApp Image 2026-08-16 at 15.25.26 (1).jpeg",
+    "web": "food_gallery_4.webp",
+    "width": 900,
+    "height": 1600
+  },
+  {
+    "id": "food_gallery_5",
+    "original": "WhatsApp Image 2026-08-16 at 15.25.26 (2).jpeg",
+    "web": "food_gallery_5.webp",
+    "width": 1170,
+    "height": 1560
+  }
+]

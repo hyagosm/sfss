@@ -1,1016 +1,563 @@
-/* ============================================================
+/* ══════════════════════════════════════════════════════════
    THE TOMATOES WILL NOT WAIT
-   Progressive enhancement: every module is isolated. If one
-   fails, the rest of the site — and all of its text — survives.
-   ============================================================ */
-(function () {
+   Progressive enhancement. Every module is isolated: if one
+   fails, the rest of the essay and all of its text survive.
+   Append ?debug to the URL to surface anything swallowed.
+   ══════════════════════════════════════════════════════════ */
+(() => {
   'use strict';
 
-  var root = document.documentElement;
-  root.classList.add('js');
+  document.documentElement.classList.add('js');
 
-  var $ = function (s, r) { return (r || document).querySelector(s); };
-  var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
-  var REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var HAS_IO = typeof IntersectionObserver === 'function';
+  const $ = (s, r) => (r || document).querySelector(s);
+  const $$ = (s, r) => Array.from((r || document).querySelectorAll(s));
+  const REDUCED = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const HAS_IO = typeof IntersectionObserver === 'function';
+  const DEBUG = /[?&]debug\b/.test(location.search);
+  const safe = (fn) => { try { fn(); } catch (e) { if (DEBUG) console.warn('[twnw]', e); } };
 
-  // Modules are isolated so a failure never breaks the page. Append ?debug to
-  // the URL to surface anything that was swallowed.
-  var DEBUG = /[?&]debug\b/.test(location.search);
-  function safe(fn) {
-    try { fn(); } catch (e) { if (DEBUG && window.console) console.warn('[twnw] module failed:', e); }
-  }
-  function clamp(n, a, b) { return Math.max(a, Math.min(b, n)); }
-
-  /* ---------------------------------------------------------
-     DATA
-     --------------------------------------------------------- */
-  var INLINE = window.__TWNW__ || {};
-  var MANIFEST = null;
-
-  function loadJSON(path, key) {
-    var inline = INLINE[key];
-    if (inline) return Promise.resolve(inline);
-    if (typeof fetch !== 'function') return Promise.resolve(null);
-    return fetch(path).then(function (r) {
-      if (!r.ok) throw new Error('bad status');
-      return r.json();
-    }).catch(function () { return null; });
-  }
-
-  /* ---------------------------------------------------------
-     REVEAL
-     --------------------------------------------------------- */
-  function initReveal() {
-    var items = $$('.rv');
-    if (!HAS_IO || REDUCED) { items.forEach(function (el) { el.classList.add('in'); }); }
-    else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { rootMargin: '0px 0px -12% 0px', threshold: 0.08 });
-      items.forEach(function (el) { io.observe(el); });
-    }
-
-    // staggered lists
-    var lists = $$('[data-words], [data-qlist]');
-    lists.forEach(function (list) {
-      var kids = $$('li', list);
-      if (!HAS_IO || REDUCED) { kids.forEach(function (li) { li.classList.add('in'); }); return; }
-      var io2 = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          kids.forEach(function (li, i) { setTimeout(function () { li.classList.add('in'); }, i * 110); });
-          io2.unobserve(e.target);
-        });
-      }, { threshold: 0.25 });
-      io2.observe(list);
-    });
-  }
-
-  /* ---------------------------------------------------------
-     NAV + PROGRESS
-     --------------------------------------------------------- */
-  function initNav() {
-    var nav = $('#nav'), bar = $('#progress'), hero = $('#top');
-    var links = $$('.nav__links a');
-    var sections = links.map(function (a) { return $(a.getAttribute('href')); }).filter(Boolean);
-
-    if (HAS_IO && hero) {
-      new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) { nav.classList.toggle('show', !e.isIntersecting); });
-      }, { threshold: 0.15 }).observe(hero);
-    } else { nav.classList.add('show'); }
-
-    var ticking = false;
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var h = document.documentElement.scrollHeight - window.innerHeight;
-        bar.style.width = (h > 0 ? clamp(window.scrollY / h, 0, 1) * 100 : 0) + '%';
-        ticking = false;
-      });
-    }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-
-    if (HAS_IO && sections.length) {
-      var current = null;
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          if (current === e.target) return;
-          current = e.target;
-          links.forEach(function (a) {
-            a.setAttribute('aria-current', a.getAttribute('href') === '#' + e.target.id ? 'true' : 'false');
-          });
-        });
-      }, { rootMargin: '-45% 0px -50% 0px' });
-      sections.forEach(function (s) { io.observe(s); });
-    }
-  }
-
-  /* ---------------------------------------------------------
-     SOUND GATE + SOUNDTRACK
-     --------------------------------------------------------- */
-  function initGate() {
-    var gate = $('#gate'), btnSound = $('#gate-sound'), btnSilent = $('#gate-silent');
-    var audio = $('#track'), toggle = $('#sound'), label = $('#sound-label');
+  /* ── ENTRY GATE ──────────────────────────────────────────
+     The gate is hidden in the markup and only revealed once
+     JS is confirmed alive, so it can never trap a reader
+     whose JavaScript failed to load.                        */
+  safe(() => {
+    const gate = $('#entryGate');
     if (!gate) return;
+    const enterSound = $('#enterSound');
+    const enterSilent = $('#enterSilent');
 
-    // Resolved at click time: the gate never waits on the data layer.
-    function trackSrc() {
-      try {
-        var a = MANIFEST && MANIFEST.audio;
-        if (a && a.opening_music && a.present !== false) return 'assets/' + a.opening_music;
-      } catch (e) {}
-      return null;
-    }
-
-    var available = false, fadeTimer = null;
-
-    function stopFade() { if (fadeTimer) { clearInterval(fadeTimer); fadeTimer = null; } }
-
-    function fadeTo(target, done) {
-      stopFade();
-      fadeTimer = setInterval(function () {
-        var v = audio.volume, step = 0.035;
-        if (Math.abs(v - target) <= step) { audio.volume = target; stopFade(); if (done) done(); return; }
-        audio.volume = clamp(v + (target > v ? step : -step), 0, 1);
-      }, 45);
-    }
-
-    function setUI(on) {
-      toggle.dataset.state = on ? 'playing' : 'muted';
-      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
-      label.textContent = on ? 'Sound on' : 'Sound off';
-    }
-
-    function tryPlay() {
-      var src = trackSrc();
-      if (!src) return Promise.reject();
-      return new Promise(function (resolve, reject) {
-        var settled = false;
-        function fail() { if (!settled) { settled = true; reject(); } }
-        audio.addEventListener('error', fail, { once: true });
-        audio.src = src;
-        audio.volume = 0;
-        var p = audio.play();
-        if (p && typeof p.then === 'function') {
-          p.then(function () { if (!settled) { settled = true; resolve(); } }).catch(fail);
-        } else {
-          setTimeout(function () { if (!settled) { settled = true; resolve(); } }, 400);
-        }
-      });
-    }
-
-    function dismiss() {
-      gate.classList.add('gone');
-      setTimeout(function () { gate.setAttribute('hidden', ''); }, 850);
-      var main = $('#main');
-      if (main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); main.removeAttribute('tabindex'); }
-    }
-
-    btnSound.addEventListener('click', function () {
-      tryPlay().then(function () {
-        available = true;
-        toggle.classList.add('on');
-        setUI(true);
-        fadeTo(0.32);
-      }).catch(function () {
-        available = false;
-        toggle.classList.remove('on');
-      });
-      dismiss();
-    });
-
-    btnSilent.addEventListener('click', function () {
-      if (trackSrc()) { toggle.classList.add('on'); setUI(false); }
-      dismiss();
-    });
-
-    toggle.addEventListener('click', function () {
-      if (!available) {
-        tryPlay().then(function () {
-          available = true; setUI(true); fadeTo(0.32);
-        }).catch(function () {
-          toggle.classList.remove('on');
-        });
-        return;
-      }
-      if (audio.paused) {
-        audio.play().then(function () { setUI(true); fadeTo(0.32); }).catch(function () {});
-      } else {
-        fadeTo(0, function () { audio.pause(); });
-        setUI(false);
-      }
-    });
-
-    // show the gate only once JS is confirmed alive
     gate.removeAttribute('hidden');
-    setTimeout(function () { try { btnSound.focus(); } catch (e) {} }, 60);
+    document.body.style.overflow = 'hidden';
+    setTimeout(() => { try { enterSound.focus(); } catch (e) {} }, 60);
+
+    const dismiss = () => {
+      gate.classList.add('closed');
+      document.body.style.overflow = '';
+      setTimeout(() => gate.setAttribute('hidden', ''), 700);
+      const main = $('#top');
+      if (main) { main.setAttribute('tabindex', '-1'); main.focus({ preventScroll: true }); main.removeAttribute('tabindex'); }
+    };
+
+    enterSound.addEventListener('click', () => { window.__twnwSound(true); dismiss(); });
+    enterSilent.addEventListener('click', () => { window.__twnwSound(false); dismiss(); });
 
     // keep focus inside the gate while it is up
-    gate.addEventListener('keydown', function (e) {
+    gate.addEventListener('keydown', (e) => {
       if (e.key !== 'Tab') return;
-      var f = [btnSound, btnSilent];
-      var i = f.indexOf(document.activeElement);
+      const f = [enterSound, enterSilent];
+      const i = f.indexOf(document.activeElement);
       e.preventDefault();
       f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
     });
-  }
+  });
 
-  /* ---------------------------------------------------------
-     DOCUMENTARY MEDIA
-     Mounts real files over the designed typographic plates.
-     A missing file simply leaves the plate in place.
-     --------------------------------------------------------- */
-  function initAssets(manifest) {
-    if (!manifest || !manifest.assets) return;
-    var byId = {};
-    manifest.assets.forEach(function (a) { byId[a.id] = a; });
+  /* ── SOUNDTRACK ──────────────────────────────────────────
+     A local, replaceable slot: assets/audio/opening_music.mp3
+     If the file is absent the control never appears, so there
+     is no dead sound button and no console noise.            */
+  const SOUND = (() => {
+    const audio = $('#soundtrack');
+    const toggle = $('#soundToggle');
+    const SRC = audio.dataset.src || 'assets/audio/opening_music.mp3';
+    // Set data-available="true" on #soundtrack once a real file is in place.
+    // While it is "false" the site never requests it, so there is no dead
+    // control and no failed request for an asset that is optional by design.
+    const DECLARED = audio.dataset.available === 'true';
+    const film = $('#fieldFilm');
+    let available = false, wanted = false, fader = null;
 
-    $$('[data-asset]').forEach(function (host) {
-      var a = byId[host.getAttribute('data-asset')];
-      if (!a || !a.file) return;
-      // Never request a file the manifest reports as absent: the designed
-      // plate stays, and the page makes no failed requests.
-      if (a.present === false) return;
-      var plateLine = $('.plate__line', host);
-      var describe = a.alt || (plateLine ? plateLine.textContent.trim() : '');
-      if (a.crop) host.style.setProperty('--pos', a.crop);
-
-      if (a.type === 'video') mountVideo(host, a, describe);
-      else mountImage(host, a, describe);
-
-      var cap = $('[data-caption="' + a.id + '"]');
-      if (cap) {
-        var bits = [a.caption, a.location, a.date].filter(function (x) { return x; });
-        cap.textContent = bits.join(' · ');
-      }
-    });
-
-    function mountImage(host, a, describe) {
-      var img = new Image();
-      img.decoding = 'async';
-      if (host.closest('.hero')) { img.loading = 'eager'; img.fetchPriority = 'high'; }
-      else { img.loading = 'lazy'; }
-      img.alt = describe;
-      img.addEventListener('load', function () {
-        host.insertBefore(img, host.firstChild);
-        host.classList.add('has-media');
-      });
-      img.addEventListener('error', function () { /* plate stays; nothing breaks */ });
-      img.src = 'assets/' + a.file;
-    }
-
-    function mountVideo(host, a, describe) {
-      var v = document.createElement('video');
-      v.muted = true; v.defaultMuted = true;
-      v.loop = true;
-      v.playsInline = true;
-      v.setAttribute('playsinline', '');
-      v.setAttribute('webkit-playsinline', '');
-      v.setAttribute('aria-label', describe);
-      v.preload = 'metadata';
-      if (a.poster && a.poster_present !== false) v.poster = 'assets/' + a.poster;
-      v.addEventListener('loadedmetadata', function () {
-        host.insertBefore(v, host.firstChild);
-        host.classList.add('has-media');
-        if (REDUCED) return;
-        if (HAS_IO) {
-          new IntersectionObserver(function (entries) {
-            entries.forEach(function (e) {
-              if (e.isIntersecting) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
-              else { v.pause(); }
-            });
-          }, { threshold: 0.25 }).observe(host);
+    const setUI = (on) => {
+      toggle.textContent = on ? 'sound on' : 'sound off';
+      toggle.setAttribute('aria-pressed', on ? 'true' : 'false');
+    };
+    const fadeTo = (target, done) => {
+      if (fader) clearInterval(fader);
+      fader = setInterval(() => {
+        const step = 0.04;
+        if (Math.abs(audio.volume - target) <= step) {
+          audio.volume = target; clearInterval(fader); fader = null; if (done) done(); return;
         }
-      });
-      v.addEventListener('error', function () { /* plate stays */ });
-      v.src = 'assets/' + a.file;
-    }
-  }
+        audio.volume = Math.max(0, Math.min(1, audio.volume + (target > audio.volume ? step : -step)));
+      }, 45);
+    };
 
-  /* ---------------------------------------------------------
-     EMBEDDED FILM
-     --------------------------------------------------------- */
-  function initFilm(manifest) {
-    var host = $('#film-player');
-    if (!host || !manifest || !manifest.film || !manifest.film.video) return;
-    var f = manifest.film;
-    if (f.present === false) return;
-
-    var v = document.createElement('video');
-    v.controls = true;
-    v.preload = 'metadata';
-    v.playsInline = true;
-    v.setAttribute('playsinline', '');
-    v.setAttribute('controlsList', 'nodownload');
-    if (f.poster && f.poster_present !== false) v.poster = 'assets/' + f.poster;
-    if (f.captions && f.captions_present !== false) {
-      var t = document.createElement('track');
-      t.kind = 'captions'; t.label = 'English'; t.srclang = 'en';
-      t.src = 'assets/' + f.captions; t.default = true;
-      v.appendChild(t);
-    }
-    v.addEventListener('loadedmetadata', function () {
-      host.innerHTML = '';
-      host.appendChild(v);
-    });
-    v.addEventListener('error', function () { /* title card stays */ });
-    v.src = 'assets/' + f.video;
-
-    // transcript, only if the caption file genuinely resolves
-    if (f.captions && f.captions_present !== false && typeof fetch === 'function') {
-      fetch('assets/' + f.captions).then(function (r) {
-        if (!r.ok) throw new Error('no captions');
-        return r.text();
-      }).then(function (txt) {
-        var lines = txt.split(/\r?\n/).filter(function (l) {
-          return l && !/^WEBVTT/i.test(l) && !/-->/.test(l) && !/^\d+$/.test(l.trim()) && !/^NOTE/.test(l);
-        });
-        if (!lines.length) return;
-        var body = $('#film-transcript-body');
-        body.textContent = '';
-        lines.forEach(function (l) {
-          var p = document.createElement('p');
-          p.textContent = l;
-          p.style.margin = '0 0 .5rem';
-          body.appendChild(p);
-        });
-        $('#film-transcript').removeAttribute('hidden');
-      }).catch(function () {});
-    }
-  }
-
-  /* ---------------------------------------------------------
-     THE WAIT / TOMATO MECHANISM
-     --------------------------------------------------------- */
-  function initWait() {
-    var host = $('[data-wait]');
-    if (!host) return;
-    var dayEl = $('[data-wait-day]', host);
-    var fill = $('[data-wait-fill]', host);
-    var stateEl = $('[data-wait-state]', host);
-    var readEl = $('[data-wait-read]', host);
-    var opts = $$('[data-opt]', host);
-    var optsList = $('[data-wait-opts]', host);
-    if (optsList) optsList.removeAttribute('aria-live');
-    if (readEl) readEl.setAttribute('aria-live', 'polite');
-
-    var MAXDAY = 6;
-    var day = 0;
-    var res = { move: false, store: false, alt: false };
-
-    function open(key) {
-      if (key === 'refuse') return day < 3 || res.store;
-      if (key === 'move') return res.move;
-      if (key === 'store') return res.store;
-      if (key === 'alt') return res.alt && (res.move || day < 3);
-      return false;
-    }
-
-    function stateText() {
-      if (day === 0 && !res.move && !res.store && !res.alt)
-        return 'The crop is picked. Right now the producer can say no to any price.';
-      if (res.store && day >= 3)
-        return 'Stored, the clock slows down. Waiting becomes a decision rather than a loss.';
-      if (day >= 5 && !res.store)
-        return 'The crop will not survive another negotiation. Whatever is offered now is the price.';
-      if (day >= 3 && !res.store)
-        return 'The right to refuse is completely intact. It has nowhere left to go.';
-      if (res.move && res.alt)
-        return 'Transport and a second buyer together: refusing this offer now costs something the buyer can feel.';
-      if (res.move)
-        return 'With transport, another market stops being hypothetical.';
-      if (res.alt)
-        return 'A second buyer exists. Whether they can be reached in time is a different question.';
-      return 'Day ' + day + '. Still sellable, and every hour of that is doing bargaining work.';
-    }
-
-    function render() {
-      dayEl.textContent = day;
-      var freshness = res.store ? clamp(100 - (day / MAXDAY) * 35, 0, 100) : clamp(100 - (day / MAXDAY) * 100, 0, 100);
-      fill.style.width = freshness + '%';
-      fill.style.background = freshness > 55 ? 'var(--tomato)' : (freshness > 25 ? '#8E4433' : '#5C3128');
-      stateEl.textContent = stateText();
-      var n = 0;
-      opts.forEach(function (li) {
-        var ok = open(li.getAttribute('data-opt'));
-        if (ok) n++;
-        li.setAttribute('data-open', ok ? 'yes' : 'no');
-      });
-      readEl.textContent = n === 0
-        ? 'No options open. This is what an intact right to refuse looks like when nothing supports it.'
-        : n + ' of 4 options open on day ' + day + '.';
-    }
-
-    $$('[data-res]', host).forEach(function (btn) {
-      btn.addEventListener('click', function () {
-        var k = btn.getAttribute('data-res');
-        res[k] = !res[k];
-        btn.setAttribute('aria-pressed', res[k] ? 'true' : 'false');
-        render();
-      });
+    const tryPlay = () => new Promise((resolve, reject) => {
+      if (!DECLARED) { reject(); return; }
+      let settled = false;
+      const fail = () => { if (!settled) { settled = true; reject(); } };
+      audio.addEventListener('error', fail, { once: true });
+      if (!audio.src) audio.src = SRC;
+      audio.volume = 0;
+      const p = audio.play();
+      if (p && p.then) p.then(() => { if (!settled) { settled = true; resolve(); } }).catch(fail);
+      else setTimeout(() => { if (!settled) { settled = true; resolve(); } }, 400);
     });
 
-    if (REDUCED) { day = 4; render(); return; }
+    const start = () => tryPlay().then(() => {
+      available = true; toggle.hidden = false; setUI(true); fadeTo(0.3);
+    }).catch(() => { available = false; toggle.hidden = true; });
 
-    var ticking = false;
-    function onScroll() {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(function () {
-        var r = host.getBoundingClientRect();
-        var vh = window.innerHeight;
-        var p = clamp((vh - r.top) / (vh + r.height), 0, 1);
-        var d = Math.round(clamp((p - 0.18) / 0.62, 0, 1) * MAXDAY);
-        if (d !== day) { day = d; render(); }
-        ticking = false;
+    const stop = () => { fadeTo(0, () => audio.pause()); setUI(false); };
+
+    if (toggle) {
+      toggle.addEventListener('click', () => {
+        if (!audio.paused) { wanted = false; stop(); return; }
+        wanted = true; start();
       });
     }
-    window.addEventListener('scroll', onScroll, { passive: true });
-    window.addEventListener('resize', onScroll, { passive: true });
-    render();
-    onScroll();
-  }
 
-  /* ---------------------------------------------------------
-     SAME MARKET, DIFFERENT POSITIONS
-     --------------------------------------------------------- */
-  var POSITIONS = {
-    producer: {
-      name: 'Producer-seller',
-      rows: [
-        ['Selling', 'What they grew themselves.'],
-        ['Capital at risk', 'A season of inputs, labour and land use, all already spent.'],
-        ['If the price is bad', 'The loss is theirs, and it is the whole season’s loss.'],
-        ['Who sets the hours', 'Themselves, inside the hours the market keeps.'],
-        ['End of the day', 'Unsold stock they still own, and still have to do something with.']
-      ],
-      note: 'Closest to the tomato chapter: perishability, transport and the ability to wait are decisive here.'
+    // The film owns the audio while it plays. One soundtrack, never two.
+    if (film) {
+      film.addEventListener('play', () => { if (!audio.paused) stop(); });
+      film.addEventListener('pause', () => { if (wanted && available) setTimeout(start, 250); });
+      film.addEventListener('ended', () => { if (wanted && available) setTimeout(start, 250); });
+    }
+
+    // Probe quietly so the control only appears if a file really exists.
+    window.__twnwSound = (withSound) => {
+      wanted = !!withSound;
+      if (!DECLARED) return;                 // silent, and no network request
+      if (withSound) { start(); return; }
+      available = true; toggle.hidden = false; setUI(false);
+    };
+    return { start, stop };
+  })();
+  void SOUND;
+
+  /* ── NAV ─────────────────────────────────────────────────*/
+  safe(() => {
+    const nav = $('#siteNav');
+    const hero = $('.hero');
+    if (!nav) return;
+    if (HAS_IO && hero) {
+      new IntersectionObserver(([entry]) => {
+        nav.classList.toggle('visible', !entry.isIntersecting);
+      }, { threshold: .05 }).observe(hero);
+    } else { nav.classList.add('visible'); }
+  });
+
+  /* ── FILM GRAMMAR ────────────────────────────────────────
+     Different sections arrive differently: a cut, a dissolve,
+     a page turn, a map opening, a note landing, a held still. */
+  safe(() => {
+    const marks = $$('[data-tr], [data-words]');
+    if (!HAS_IO || REDUCED) { marks.forEach(el => el.classList.add('shown')); return; }
+
+    const reveal = (el) => {
+      el.classList.add('shown');
+      if (el.hasAttribute('data-words')) {
+        $$('span', el).forEach((s, i) => { s.style.transitionDelay = (i * 90) + 'ms'; });
+      }
+    };
+
+    // threshold 0 so a section taller than the viewport still reveals, and a
+    // top margin so nothing is still clipped by the time it can be clicked
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        reveal(e.target);
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: '120px 0px -8% 0px', threshold: 0 });
+    marks.forEach(el => io.observe(el));
+
+    // Safety net: anything already scrolled past must never stay hidden,
+    // because a clipped panel would also be an unclickable one.
+    const sweep = () => marks.forEach(el => {
+      if (el.classList.contains('shown')) return;
+      if (el.getBoundingClientRect().top < window.innerHeight) { reveal(el); io.unobserve(el); }
+    });
+    window.addEventListener('load', sweep);
+    setTimeout(sweep, 1200);
+  });
+
+  /* ── TOMATO: perishability, transport, storage, alternatives ── */
+  safe(() => {
+    const sticky = $('.tomato-sticky');
+    const question = $('#tomatoQuestion');
+    const read = $('#tomatoRead');
+    const clock = $('[data-clock]');
+    if (!sticky) return;
+
+    const COPY = {
+      time:  { q: 'You can say no. But can you wait?', r: 'Perishability is the only clock running. Every day that passes closes an option.', c: 'day 3' },
+      move:  { q: 'Can you move the crop?',            r: 'With transport, another market stops being hypothetical. It still has a cost, a route and an owner.', c: 'day 3' },
+      store: { q: 'Can you buy time?',                 r: 'Stored, the clock slows down. Waiting becomes a decision instead of a loss.', c: 'day 1' },
+      buyer: { q: 'Is there somewhere else to go?',    r: 'A second buyer is what makes refusing this one cost the buyer something too.', c: 'day 1' }
+    };
+
+    if (!HAS_IO) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        const state = e.target.dataset.state;
+        const c = COPY[state];
+        if (!c) return;
+        sticky.dataset.state = state;
+        if (question) question.textContent = c.q;
+        if (read) read.textContent = c.r;
+        if (clock) clock.textContent = c.c;
+      });
+    }, { rootMargin: '-35% 0px -45% 0px', threshold: 0 });
+    $$('.t-step').forEach(el => io.observe(el));
+  });
+
+  /* ── COFFEE MAP ──────────────────────────────────────────
+     Real region geometry. Three layers that are never allowed
+     to be read as one another, and never as an intensity.     */
+  const PRODUCTION = {
+    arabica: ['Kilimanjaro', 'Arusha', 'Mbeya', 'Ruvuma'],
+    robusta: ['Kagera']
+  };
+  const ZONES = [
+    { id: 'moshi',  label: 'Moshi',  regions: ['Kilimanjaro', 'Arusha', 'Manyara', 'Tanga'],        node: { lat: -3.35, lon: 37.34 } },
+    { id: 'mbozi',  label: 'Mbozi',  regions: ['Mbeya', 'Katavi'],                                  node: { lat: -9.0,  lon: 32.8 } },
+    { id: 'bukoba', label: 'Bukoba', regions: ['Kagera', 'Mara', 'Kigoma', 'Mwanza'],               node: { lat: -1.33, lon: 31.81 } },
+    { id: 'mbinga', label: 'Mbinga', regions: ['Iringa', 'Njombe', 'Ruvuma'],                       node: { lat: -10.94, lon: 35.02 } }
+  ];
+  const FIELD_WINDOW = { lat: -3.37, lon: 36.68, label: 'Msumbi · Koffeekat' };
+
+  const MAP_COPY = {
+    production: {
+      q: 'Where is coffee produced?',
+      d: 'Official TCB material identifies major Arabica geography in the north and the southern highlands, and western Robusta geography around Kagera. This is categorical. No regional production intensity is implied.',
+      p: 'Region boundaries: geoBoundaries (gbOpen) Tanzania ADM1, generalised for display. This vintage predates the 2016 creation of Songwe Region, so Songwe is drawn inside Mbeya rather than separately.'
     },
-    reseller: {
-      name: 'Reseller',
-      rows: [
-        ['Selling', 'Stock bought from someone else, often that same morning.'],
-        ['Capital at risk', 'Cash already converted into goods that deteriorate.'],
-        ['If the price is bad', 'The loss is theirs too — but it is one day’s loss, not one season’s.'],
-        ['Who sets the hours', 'Themselves, and whoever they buy from.'],
-        ['End of the day', 'Unsold stock they paid for, and a decision about tomorrow’s buying.']
-      ],
-      note: 'Performs a function the system needs, and sits in a different relation to risk than the person who grew the crop.'
+    auction: {
+      q: 'Through which institutions does coffee enter the formal market?',
+      d: 'TCB organizes auction geography through the Moshi, Mbozi, Bukoba and Mbinga zones. This is institutional geography. It is not production intensity and it is not bargaining power.',
+      p: 'Zones are drawn as outlines over their member regions, never as a filled quantity.'
     },
-    employee: {
-      name: 'Hired seller',
-      rows: [
-        ['Selling', 'Somebody else’s stock.'],
-        ['Capital at risk', 'None of the stock. Their own day, and their own position.'],
-        ['If the price is bad', 'Not their loss directly — which does not mean it does not reach them.'],
-        ['Who sets the hours', 'The person who owns the stock.'],
-        ['End of the day', 'A wage, if it is paid, and no claim on what did not sell.']
-      ],
-      note: 'A wage relation inside a market that looks, in a photograph, exactly like the other two.'
+    field: {
+      q: 'Where was I actually standing?',
+      d: 'Only the Arusha coffee encounters appear here. They are field windows: illustrative, memorable, and explicitly not representative of Arusha or of Tanzania.',
+      p: 'Northern Uganda is not on this map. Placing it here would invent a relationship the fieldwork never observed.'
     }
   };
 
-  function initPositions() {
-    var host = $('[data-pos]');
-    if (!host) return;
-    var body = $('[data-posbody]', host);
-    var tabs = $$('[data-postab]', host);
+  safe(() => {
+    const host = $('#coffeeMap');
+    if (!host || typeof fetch !== 'function') return;
 
-    function show(key) {
-      var d = POSITIONS[key];
-      if (!d) return;
-      tabs.forEach(function (t) {
-        t.setAttribute('aria-selected', t.getAttribute('data-postab') === key ? 'true' : 'false');
-      });
-      body.innerHTML = '';
-      var h = document.createElement('p');
-      h.className = 'pos__name';
-      h.textContent = d.name;
-      body.appendChild(h);
-      var ul = document.createElement('ul');
-      ul.className = 'pos__rows';
-      d.rows.forEach(function (r) {
-        var li = document.createElement('li');
-        var b = document.createElement('b'); b.textContent = r[0];
-        var s = document.createElement('span'); s.textContent = r[1];
-        li.appendChild(b); li.appendChild(s);
-        ul.appendChild(li);
-      });
-      body.appendChild(ul);
-      var n = document.createElement('p');
-      n.className = 'body small muted';
-      n.style.marginTop = '1.2rem';
-      n.textContent = d.note;
-      body.appendChild(n);
-    }
+    fetch('assets/data/tanzania_regions.geojson')
+      .then(r => { if (!r.ok) throw new Error('geo'); return r.json(); })
+      .then(geo => buildMap(host, geo))
+      .catch(() => { if (DEBUG) console.warn('[twnw] map data unavailable'); });
+  });
 
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { show(t.getAttribute('data-postab')); });
-      t.addEventListener('keydown', function (e) {
-        var k = e.key, j = null;
-        if (k === 'ArrowRight') j = (i + 1) % tabs.length;
-        if (k === 'ArrowLeft') j = (i + tabs.length - 1) % tabs.length;
-        if (j === null) return;
-        e.preventDefault();
-        tabs[j].focus();
-        show(tabs[j].getAttribute('data-postab'));
-      });
-    });
-    show('producer');
-  }
+  function buildMap(host, geo) {
+    const NS = 'http://www.w3.org/2000/svg';
+    const W = 720, PAD = 28;
+    let minX = 999, maxX = -999, minY = 999, maxY = -999;
+    geo.features.forEach(f => f.geometry.coordinates.forEach(poly => poly.forEach(ring => ring.forEach(p => {
+      if (p[0] < minX) minX = p[0]; if (p[0] > maxX) maxX = p[0];
+      if (p[1] < minY) minY = p[1]; if (p[1] > maxY) maxY = p[1];
+    }))));
+    const scale = (W - PAD * 2) / (maxX - minX);
+    const H = (maxY - minY) * scale + PAD * 2;
+    const px = lon => PAD + (lon - minX) * scale;
+    const py = lat => PAD + (maxY - lat) * scale;
 
-  /* ---------------------------------------------------------
-     COFFEE MAP
-     --------------------------------------------------------- */
-  function initMap(geo, cfg) {
-    var host = $('#map-svg');
-    if (!host || !geo || !cfg) return;
-
-    var W = 720, PAD = 26;
-    var lons = [], lats = [];
-    geo.features.forEach(function (f) {
-      f.geometry.coordinates.forEach(function (poly) {
-        poly.forEach(function (ring) {
-          ring.forEach(function (p) { lons.push(p[0]); lats.push(p[1]); });
-        });
-      });
-    });
-    var minX = Math.min.apply(null, lons), maxX = Math.max.apply(null, lons);
-    var minY = Math.min.apply(null, lats), maxY = Math.max.apply(null, lats);
-    var scale = (W - PAD * 2) / (maxX - minX);
-    var H = (maxY - minY) * scale + PAD * 2;
-
-    function px(lon) { return PAD + (lon - minX) * scale; }
-    function py(lat) { return PAD + (maxY - lat) * scale; }
-
-    function pathFor(feature) {
-      var d = '';
-      feature.geometry.coordinates.forEach(function (poly) {
-        poly.forEach(function (ring) {
-          ring.forEach(function (p, i) {
-            d += (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ' ' + py(p[1]).toFixed(1);
-          });
-          d += 'Z';
-        });
-      });
+    const pathFor = (f) => {
+      let d = '';
+      f.geometry.coordinates.forEach(poly => poly.forEach(ring => {
+        ring.forEach((p, i) => { d += (i ? 'L' : 'M') + px(p[0]).toFixed(1) + ' ' + py(p[1]).toFixed(1); });
+        d += 'Z';
+      }));
       return d;
-    }
+    };
 
-    var NS = 'http://www.w3.org/2000/svg';
-    var svg = document.createElementNS(NS, 'svg');
+    const svg = document.createElementNS(NS, 'svg');
     svg.setAttribute('viewBox', '0 0 ' + W + ' ' + Math.round(H));
-    svg.setAttribute('role', 'presentation');
     svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    svg.setAttribute('role', 'presentation');
 
-    var arabica = (cfg.production.categories.find(function (c) { return c.id === 'arabica'; }) || {}).regions || [];
-    var robusta = (cfg.production.categories.find(function (c) { return c.id === 'robusta'; }) || {}).regions || [];
-
-    var gRegions = document.createElementNS(NS, 'g');
-    var paths = {};
-    geo.features.forEach(function (f) {
-      var name = f.properties.name;
-      var p = document.createElementNS(NS, 'path');
+    const byName = {};
+    const gRegions = document.createElementNS(NS, 'g');
+    geo.features.forEach(f => {
+      const name = f.properties.name;
+      byName[name] = f;
+      const p = document.createElementNS(NS, 'path');
       p.setAttribute('d', pathFor(f));
-      p.setAttribute('class', 'map__region');
+      p.setAttribute('class', 'tz-region');
       p.setAttribute('data-region', name);
-      var title = document.createElementNS(NS, 'title');
-      title.textContent = name;
-      p.appendChild(title);
+      const t = document.createElementNS(NS, 'title');
+      t.textContent = name;
+      p.appendChild(t);
       gRegions.appendChild(p);
-      paths[name] = f;
     });
     svg.appendChild(gRegions);
 
-    // zone membership drawn as outlines over member regions — never a merged
-    // boundary this project cannot verify, and never an intensity value.
-    var gZones = document.createElementNS(NS, 'g');
-    cfg.institutional.zones.forEach(function (z) {
-      var g = document.createElementNS(NS, 'g');
-      g.setAttribute('class', 'map__zone');
-      g.setAttribute('data-zone', z.id);
-      z.regions.forEach(function (rn) {
-        if (!paths[rn]) return;
-        var p = document.createElementNS(NS, 'path');
-        p.setAttribute('d', pathFor(paths[rn]));
+    const gZones = document.createElementNS(NS, 'g');
+    const gNodes = document.createElementNS(NS, 'g');
+    ZONES.forEach(z => {
+      const g = document.createElementNS(NS, 'g');
+      g.setAttribute('class', 'tz-zone');
+      z.regions.forEach(rn => {
+        if (!byName[rn]) return;
+        const p = document.createElementNS(NS, 'path');
+        p.setAttribute('d', pathFor(byName[rn]));
         g.appendChild(p);
       });
       gZones.appendChild(g);
-    });
-    svg.appendChild(gZones);
 
-    var gNodes = document.createElementNS(NS, 'g');
-    cfg.institutional.zones.forEach(function (z) {
-      if (!z.node) return;
-      var g = document.createElementNS(NS, 'g');
-      g.setAttribute('class', 'map__node');
-      var c = document.createElementNS(NS, 'circle');
+      const n = document.createElementNS(NS, 'g');
+      n.setAttribute('class', 'tz-node');
+      const c = document.createElementNS(NS, 'circle');
       c.setAttribute('cx', px(z.node.lon).toFixed(1));
       c.setAttribute('cy', py(z.node.lat).toFixed(1));
       c.setAttribute('r', '4');
-      var t = document.createElementNS(NS, 'text');
-      t.setAttribute('x', (px(z.node.lon) + 8).toFixed(1));
-      t.setAttribute('y', (py(z.node.lat) + 3.5).toFixed(1));
-      t.textContent = z.label;
-      g.appendChild(c); g.appendChild(t);
-      gNodes.appendChild(g);
+      const tx = document.createElementNS(NS, 'text');
+      tx.setAttribute('x', (px(z.node.lon) + 8).toFixed(1));
+      tx.setAttribute('y', (py(z.node.lat) + 3.5).toFixed(1));
+      tx.textContent = z.label;
+      n.appendChild(c); n.appendChild(tx);
+      gNodes.appendChild(n);
     });
+    svg.appendChild(gZones);
     svg.appendChild(gNodes);
 
-    var gFW = document.createElementNS(NS, 'g');
-    cfg.field_windows.points.forEach(function (pt) {
-      var g = document.createElementNS(NS, 'g');
-      g.setAttribute('class', 'map__fw');
-      var halo = document.createElementNS(NS, 'circle');
-      halo.setAttribute('class', 'halo');
-      halo.setAttribute('cx', px(pt.lon).toFixed(1));
-      halo.setAttribute('cy', py(pt.lat).toFixed(1));
-      halo.setAttribute('r', '11');
-      var dot = document.createElementNS(NS, 'circle');
-      dot.setAttribute('class', 'dot');
-      dot.setAttribute('cx', px(pt.lon).toFixed(1));
-      dot.setAttribute('cy', py(pt.lat).toFixed(1));
-      dot.setAttribute('r', '3.5');
-      var t = document.createElementNS(NS, 'text');
-      t.setAttribute('x', (px(pt.lon) - 14).toFixed(1));
-      t.setAttribute('y', (py(pt.lat) - 16).toFixed(1));
-      t.setAttribute('text-anchor', 'end');
-      t.textContent = 'Field window';
-      g.appendChild(halo); g.appendChild(dot); g.appendChild(t);
-      gFW.appendChild(g);
-    });
-    svg.appendChild(gFW);
+    const fw = document.createElementNS(NS, 'g');
+    fw.setAttribute('class', 'tz-fw');
+    const halo = document.createElementNS(NS, 'circle');
+    halo.setAttribute('class', 'halo');
+    halo.setAttribute('cx', px(FIELD_WINDOW.lon).toFixed(1));
+    halo.setAttribute('cy', py(FIELD_WINDOW.lat).toFixed(1));
+    halo.setAttribute('r', '12');
+    const dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('class', 'dot');
+    dot.setAttribute('cx', px(FIELD_WINDOW.lon).toFixed(1));
+    dot.setAttribute('cy', py(FIELD_WINDOW.lat).toFixed(1));
+    dot.setAttribute('r', '3.5');
+    const ftx = document.createElementNS(NS, 'text');
+    ftx.setAttribute('x', (px(FIELD_WINDOW.lon) - 16).toFixed(1));
+    ftx.setAttribute('y', (py(FIELD_WINDOW.lat) - 17).toFixed(1));
+    ftx.setAttribute('text-anchor', 'end');
+    ftx.textContent = FIELD_WINDOW.label;
+    fw.appendChild(halo); fw.appendChild(dot); fw.appendChild(ftx);
+    svg.appendChild(fw);
 
-    host.innerHTML = '';
-    host.appendChild(svg);
+    host.replaceChildren(svg);
 
-    /* layer control ---------------------------------------- */
-    var wrap = $('#coffeemap');
-    var state = { production: false, institutional: false, field: false };
+    const stage = $('.coffee-map-stage');
+    const question = $('#coffeeMapQuestion');
+    const desc = $('#coffeeMapDesc');
+    const prov = $('#mapProv');
+    const zoneList = $('[data-zones]');
 
-    function apply() {
-      $$('.map__region', svg).forEach(function (p) {
-        var n = p.getAttribute('data-region');
-        p.classList.toggle('arabica', state.production && arabica.indexOf(n) > -1);
-        p.classList.toggle('robusta', state.production && robusta.indexOf(n) > -1);
+    function apply(layer) {
+      const showProduction = layer === 'production';
+      $$('.tz-region', svg).forEach(p => {
+        const n = p.getAttribute('data-region');
+        p.classList.toggle('arabica', showProduction && PRODUCTION.arabica.indexOf(n) > -1);
+        p.classList.toggle('robusta', showProduction && PRODUCTION.robusta.indexOf(n) > -1);
       });
-      $$('.map__zone', svg).forEach(function (g) { g.classList.toggle('on', state.institutional); });
-      $$('.map__node', svg).forEach(function (g) { g.classList.toggle('on', state.institutional); });
-      $$('.map__fw', svg).forEach(function (g) { g.classList.toggle('on', state.field); });
-      $$('[data-layer]').forEach(function (b) {
-        b.setAttribute('aria-pressed', state[b.getAttribute('data-layer')] ? 'true' : 'false');
-      });
-      note();
+      $$('.tz-zone', svg).forEach(g => g.classList.toggle('on', layer === 'auction'));
+      $$('.tz-node', svg).forEach(g => g.classList.toggle('on', layer === 'auction'));
+      fw.classList.toggle('on', layer === 'field');
+      if (zoneList) zoneList.hidden = layer !== 'auction';
+      if (stage) stage.dataset.layer = layer;
+      const c = MAP_COPY[layer];
+      if (c) {
+        if (question) question.textContent = c.q;
+        if (desc) desc.textContent = c.d;
+        if (prov) prov.textContent = c.p;
+      }
+      $$('.map-btn').forEach(b => b.classList.toggle('active', b.dataset.layer === layer));
     }
 
-    var NOTES = {
-      base: cfg.production.unmarked_note,
-      production: cfg.production.unmarked_note + ' ' + cfg.boundary_provenance.caveat,
-      institutional: cfg.institutional.encoding + ' ' + cfg.institutional.attribution,
-      field: cfg.field_windows.disclaimer + ' ' + cfg.excluded.gulu
-    };
-    function note() {
-      var el = $('#map-note');
-      if (!el) return;
-      var k = state.field ? 'field' : (state.institutional ? 'institutional' : (state.production ? 'production' : 'base'));
-      el.textContent = NOTES[k];
-    }
-
-    $$('[data-layer]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        var k = b.getAttribute('data-layer');
-        state[k] = !state[k];
-        wrap.classList.remove('stripped');
-        apply();
-      });
-    });
-
-    /* legend ------------------------------------------------ */
-    var legend = $('#map-legend');
-    if (legend) {
-      [
-        ['k-arabica', 'Highland Arabica production geography — category, not quantity'],
-        ['k-robusta', 'Western Robusta production geography'],
-        ['k-neutral', 'Not part of the categorical geography this map will assert'],
-        ['k-zone', 'Auction and zone geography — institutional, never production intensity'],
-        ['k-fw', 'Where the fieldwork stood — illustrative only']
-      ].forEach(function (row) {
-        var li = document.createElement('li');
-        var i = document.createElement('i'); i.className = row[0];
-        var s = document.createElement('span'); s.textContent = row[1];
-        li.appendChild(i); li.appendChild(s);
-        legend.appendChild(li);
-      });
-    }
-
-    apply();
-
-    /* scroll cues ------------------------------------------- */
-    if (HAS_IO) {
-      var cues = $$('[data-mapcue]');
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          var k = e.target.getAttribute('data-mapcue');
-          if (k === 'strip') { wrap.classList.add('stripped'); }
-          else { wrap.classList.remove('stripped'); state[k] = true; apply(); }
-        });
-      }, { rootMargin: '0px 0px -35% 0px', threshold: 0.5 });
-      cues.forEach(function (c) { io.observe(c); });
-    } else {
-      state.production = state.institutional = state.field = true;
-      apply();
-    }
+    $$('.map-btn').forEach(b => b.addEventListener('click', () => apply(b.dataset.layer)));
+    apply('production');
   }
 
-  /* ---------------------------------------------------------
-     COFFEE FUNCTIONS LADDER
-     --------------------------------------------------------- */
-  var LADDER = [
-    { t: 'Cup', fn: 'The point where most people meet coffee, and the only price in the whole sequence that is openly displayed.', rq: 'Nothing, on the drinking side.', op: 'Sets what a consumer believes coffee costs — and reveals nothing about how that figure was divided.', vc: null },
-    { t: 'Production', fn: 'Growing and harvesting the cherry.', rq: 'Land, planting material, years before a first yield, household labour.', op: 'A perennial crop commits land and time in advance. That commitment narrows what else the land can be used for.', vc: null },
-    { t: 'Labour', fn: 'Picking, selectively and repeatedly, at ripeness.', rq: 'Workers, and terms on which they work.', op: 'Timing affects quality, so being able to command labour at the right moment is itself a position.', vc: null, claim: 'c21' },
-    { t: 'Processing', fn: 'Turning cherry into something storable and gradable.', rq: 'Pulping and drying capacity or access to it, water, space, know-how.', op: 'Processing converts a perishable into something that can wait. Whoever controls it controls the clock from the tomato chapter.', vc: null },
-    { t: 'Aggregation', fn: 'Combining small lots into a volume worth moving and worth buying.', rq: 'Storage, transport, working capital.', op: 'Opens access to buyers who will not deal in small lots at all.', vc: null },
-    { t: 'Cooperative or buyer', fn: 'The point where the producer actually sells.', rq: 'Membership, a relationship, or simply being reachable.', op: 'How many counterparties exist here decides whether refusing one of them means anything.', vc: null },
-    { t: 'Auction and market rules', fn: 'The sector’s mechanism for price formation and market access.', rq: 'Licensing, registration, standing to participate.', op: 'Rules decide who may transact and on what terms. Participation is a permission, not a default.', vc: null, claim: 'c17' },
-    { t: 'Traceability and documentation', fn: 'Making a lot legible: origin, grade, chain of custody.', rq: 'Records, certification costs, administrative capacity.', op: 'Documentation opens premium markets and simultaneously excludes whoever cannot produce it.', vc: null, claim: 'c25' },
-    { t: 'Export', fn: 'Moving the crop across a border and into another jurisdiction’s conditions.', rq: 'Licences, contracts, finance, compliance capacity.', op: 'Conditions set outside the country now apply inside the transaction.', vc: null, claim: 'c20' },
-    { t: 'Roasting and retail', fn: 'Transformation, branding, and sale to a consumer.', rq: 'Capital, equipment, market access, a brand somebody trusts.', op: 'Where the product acquires the price the cup implies.', vc: null }
+  /* ── COFFEE FUNCTIONS ────────────────────────────────────
+     Progressive disclosure: one gate at a time, and the value
+     split stays marked unknown because it was never measured. */
+  const GATES = [
+    { t: 'Cup',            fn: 'Retail and taste. The only price in the sequence that is openly displayed.', rq: 'Nothing, on the drinking side.', op: 'Sets what a consumer believes coffee costs, and reveals nothing about how that figure was divided.' },
+    { t: 'Production',     fn: 'Growing and harvesting the cherry.', rq: 'Land, planting material, years before a first yield, household labour.', op: 'A perennial crop commits land and time in advance, which narrows what else the land can do.' },
+    { t: 'Labour',         fn: 'Picking, selectively and repeatedly, at ripeness.', rq: 'Workers, and terms on which they work.', op: 'Timing affects quality, so being able to command labour at the right moment is itself a position.', gap: true },
+    { t: 'Processing',     fn: 'Turning cherry into something storable and gradable.', rq: 'Equipment or access to it, water, space, knowledge, capital.', op: 'Processing converts a perishable into something that can wait. Whoever controls it controls the clock from the tomato chapter.' },
+    { t: 'Organization',   fn: 'Aggregating small lots into a volume worth moving and worth buying.', rq: 'Storage, transport, working capital, a market route.', op: 'Opens access to buyers who will not deal in small lots at all. Alternatives change here.' },
+    { t: 'Auction rules',  fn: 'The sector mechanism for price formation and market access.', rq: 'Licensing, registration, standing to participate.', op: 'Rules decide who may transact and on what terms. Participation is a permission, not a default.' },
+    { t: 'Documentation',  fn: 'Making a lot legible: origin, grade, chain of custody.', rq: 'Records, certification costs, administrative capacity.', op: 'The bean becomes information. Documentation opens premium markets and excludes whoever cannot produce it.' },
+    { t: 'Export and roast', fn: 'Licensed market access, branding, and the downstream functions.', rq: 'Licences, contracts, finance, compliance capacity, a brand somebody trusts.', op: 'Conditions set outside the country now apply inside the transaction, and the product acquires the price the cup implies.' }
   ];
 
-  function initLadder() {
-    var host = $('#ladder');
-    if (!host) return;
-    LADDER.forEach(function (g, i) {
-      var li = document.createElement('li');
-      li.className = 'gate-row';
-      li.setAttribute('data-open', 'false');
+  safe(() => {
+    const list = $('#gateList');
+    if (!list) return;
+    GATES.forEach((g, i) => {
+      const li = document.createElement('li');
+      li.className = 'gate-item';
+      li.dataset.open = 'false';
 
-      var btn = document.createElement('button');
+      const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'gate-row__btn';
+      btn.className = 'gate-btn';
       btn.setAttribute('aria-expanded', 'false');
-      var pid = 'gate-panel-' + i;
+      const pid = 'gate-panel-' + i;
       btn.setAttribute('aria-controls', pid);
-      btn.innerHTML = '<span class="gate-row__n">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<span class="gate-row__t"></span><span class="gate-row__x" aria-hidden="true">+</span>';
-      $('.gate-row__t', btn).textContent = g.t;
+      const n = document.createElement('span'); n.className = 'gate-n'; n.textContent = String(i + 1).padStart(2, '0');
+      const t = document.createElement('span'); t.className = 'gate-t'; t.textContent = g.t;
+      const x = document.createElement('span'); x.className = 'gate-x'; x.setAttribute('aria-hidden', 'true'); x.textContent = '+';
+      btn.append(n, t, x);
 
-      var panel = document.createElement('div');
-      panel.className = 'gate-row__panel';
+      const panel = document.createElement('div');
+      panel.className = 'gate-panel';
       panel.id = pid;
-      var dl = document.createElement('dl');
-      [['Function added', g.fn], ['Resource required', g.rq], ['Option created or constrained', g.op]].forEach(function (r) {
-        var dt = document.createElement('dt'); dt.textContent = r[0];
-        var dd = document.createElement('dd'); dd.textContent = r[1];
-        dl.appendChild(dt); dl.appendChild(dd);
+      const dl = document.createElement('dl');
+      [['Function added', g.fn], ['Resource required', g.rq], ['Option created or constrained', g.op]].forEach(row => {
+        const dt = document.createElement('dt'); dt.textContent = row[0];
+        const dd = document.createElement('dd'); dd.textContent = row[1];
+        dl.append(dt, dd);
       });
-      var dt2 = document.createElement('dt'); dt2.textContent = 'Value captured here';
-      var dd2 = document.createElement('dd');
-      dd2.className = 'unk';
-      dd2.textContent = 'Unknown — not measured by this project';
-      if (g.claim) {
-        var c = document.createElement('button');
-        c.className = 'cite';
-        c.setAttribute('data-claim', g.claim);
-        c.textContent = g.claim.replace('c', '');
-        dd2.appendChild(document.createTextNode(' '));
-        dd2.appendChild(c);
-      }
-      dl.appendChild(dt2); dl.appendChild(dd2);
+      const dt2 = document.createElement('dt'); dt2.textContent = 'Value captured here';
+      const dd2 = document.createElement('dd'); dd2.className = 'unk';
+      dd2.textContent = g.gap
+        ? 'Unknown. This is the gap the essay stops at rather than fills.'
+        : 'Unknown. Not measured by this project.';
+      dl.append(dt2, dd2);
       panel.appendChild(dl);
 
-      btn.addEventListener('click', function () {
-        var open = li.getAttribute('data-open') === 'true';
-        li.setAttribute('data-open', open ? 'false' : 'true');
+      btn.addEventListener('click', () => {
+        const open = li.dataset.open === 'true';
+        li.dataset.open = open ? 'false' : 'true';
         btn.setAttribute('aria-expanded', open ? 'false' : 'true');
       });
 
-      li.appendChild(btn);
-      li.appendChild(panel);
-      host.appendChild(li);
-    });
-  }
-
-  /* ---------------------------------------------------------
-     HISTORY TIMELINE
-     --------------------------------------------------------- */
-  function initTimeline(bib) {
-    if (!bib || !bib.policy_anchors) return;
-    ['TZ', 'UG'].forEach(function (code) {
-      var host = $('[data-timeline="' + code + '"]');
-      if (!host) return;
-      var country = code === 'TZ' ? 'Tanzania' : 'Uganda';
-      bib.policy_anchors.filter(function (a) { return a.country === country; }).forEach(function (a) {
-        var li = document.createElement('li');
-        if (a.none) li.className = 'tl__none';
-        var y = document.createElement('span'); y.className = 'tl__yr'; y.textContent = a.year;
-        var l = document.createElement('span'); l.className = 'tl__lbl'; l.textContent = a.label;
-        var n = document.createElement('p'); n.className = 'tl__note'; n.textContent = a.note;
-        li.appendChild(y); li.appendChild(l); li.appendChild(n);
-        host.appendChild(li);
-      });
-    });
-  }
-
-  /* ---------------------------------------------------------
-     METHODS: EVIDENCE STATUSES
-     --------------------------------------------------------- */
-  function initStatuses(claims) {
-    var host = $('#status-list');
-    if (!host || !claims || !claims.statuses) return;
-    Object.keys(claims.statuses).forEach(function (k) {
-      var li = document.createElement('li');
-      var b = document.createElement('span');
-      b.innerHTML = '<span class="status">' + k + '</span>';
-      var s = document.createElement('span');
-      s.textContent = claims.statuses[k];
-      li.appendChild(b); li.appendChild(s);
-      host.appendChild(li);
-    });
-  }
-
-  /* ---------------------------------------------------------
-     SOURCES
-     --------------------------------------------------------- */
-  function initSources(bib) {
-    var list = $('#reflist'), filters = $('#filters');
-    if (!list || !bib || !bib.readings) return;
-
-    bib.readings.forEach(function (r) {
-      var li = document.createElement('li');
-      li.setAttribute('data-tags', (r.tags || []).join('|'));
-
-      var a = document.createElement('p'); a.className = 'ref__a'; a.textContent = r.author;
-      li.appendChild(a);
-
-      if (r.paraphrase) {
-        var p = document.createElement('p'); p.className = 'ref__p';
-        p.textContent = r.paraphrase + ' — editorial compression, not a quotation';
-        li.appendChild(p);
-      }
-      if (r.descriptor) {
-        var d = document.createElement('p'); d.className = 'ref__d'; d.textContent = r.descriptor;
-        li.appendChild(d);
-      }
-      if (r.citation) {
-        var c = document.createElement('p'); c.className = 'ref__cite'; c.textContent = r.citation;
-        li.appendChild(c);
-      }
-      if (r.tags && r.tags.length) {
-        var ul = document.createElement('ul'); ul.className = 'ref__tags';
-        r.tags.forEach(function (t) {
-          var tl = document.createElement('li'); tl.textContent = t; ul.appendChild(tl);
-        });
-        li.appendChild(ul);
-      }
-      if (r.scenes && r.scenes.length) {
-        var u = document.createElement('p'); u.className = 'ref__used';
-        u.textContent = 'Doing work in: ' + r.scenes.join(', ');
-        li.appendChild(u);
-      }
+      li.append(btn, panel);
       list.appendChild(li);
     });
+  });
 
-    var active = 'ALL';
-    var tags = ['ALL'].concat(bib.filters || []);
-    tags.forEach(function (t) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.textContent = t === 'ALL' ? 'All' : t;
-      b.setAttribute('aria-pressed', t === 'ALL' ? 'true' : 'false');
-      b.addEventListener('click', function () {
-        active = t;
-        $$('button', filters).forEach(function (x) {
-          x.setAttribute('aria-pressed', x === b ? 'true' : 'false');
-        });
-        // direct children only — nested tag chips must not be filtered out
-        $$(':scope > li', list).forEach(function (li) {
-          var has = active === 'ALL' || (li.getAttribute('data-tags') || '').split('|').indexOf(active) > -1;
-          if (has) li.removeAttribute('hidden'); else li.setAttribute('hidden', '');
-        });
-        var shown = $$(':scope > li:not([hidden])', list).length;
-        list.setAttribute('aria-label', shown + ' of ' + $$(':scope > li', list).length + ' readings shown');
-      });
-      filters.appendChild(b);
+  /* ── SOURCE DRAWER ───────────────────────────────────────*/
+  safe(() => {
+    const drawer = $('#sourceDrawer');
+    const content = $('#drawerContent');
+    const closeBtn = $('#drawerClose');
+    if (!drawer) return;
+    const sourceMap = new Map((window.SOURCES || []).map(s => [s.id, s]));
+    let last = null;
+
+    const close = () => {
+      drawer.classList.remove('open');
+      drawer.setAttribute('aria-hidden', 'true');
+      if (last) { try { last.focus(); } catch (e) {} }
+    };
+    closeBtn.addEventListener('click', close);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+    document.addEventListener('click', e => {
+      if (drawer.classList.contains('open') && !drawer.contains(e.target) && !e.target.closest('.source')) close();
     });
-  }
 
-  /* ---------------------------------------------------------
-     CLAIM DRAWER
-     --------------------------------------------------------- */
-  function initDrawer(claims, bib) {
-    var drawer = $('#drawer'), body = $('#drawer-body'), close = $('#drawer-close');
-    if (!drawer || !claims) return;
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
 
-    var byId = {};
-    (claims.claims || []).forEach(function (c) { byId[c.id] = c; });
-    var refs = {};
-    if (bib) {
-      (bib.readings || []).forEach(function (r) { refs[r.id] = r.author + (r.descriptor ? ' — ' + r.descriptor : ''); });
-      (bib.policy_anchors || []).forEach(function (a) { refs[a.id] = a.label + (a.year ? ' (' + a.year + ')' : ''); });
-    }
+    $$('.source').forEach(btn => btn.addEventListener('click', () => {
+      const s = sourceMap.get(btn.dataset.source);
+      if (!s) return;
+      last = btn;
+      content.replaceChildren();
+      content.appendChild(el('p', 'drawer-tag', s.id + ' · ' + s.type));
+      content.appendChild(el('h3', null, s.short));
 
-    var lastFocus = null;
+      const cite = el('p');
+      cite.appendChild(el('strong', null, s.author));
+      cite.appendChild(document.createTextNode(' (' + s.year + '). '));
+      cite.appendChild(el('em', null, s.title));
+      cite.appendChild(document.createTextNode('.'));
+      content.appendChild(cite);
 
-    function row(k, v, cls) {
-      var d = document.createElement('div'); d.className = 'drawer__row';
-      var a = document.createElement('span'); a.className = 'drawer__k'; a.textContent = k;
-      var b = document.createElement('span'); b.className = 'drawer__v' + (cls ? ' ' + cls : ''); b.textContent = v;
-      d.appendChild(a); d.appendChild(b);
-      return d;
-    }
+      content.appendChild(el('p', 'drawer-pages', 'Relevant pages / scope: ' + s.pages));
 
-    function open(id, trigger) {
-      var c = byId[id];
-      if (!c) return;
-      lastFocus = trigger || null;
-      body.innerHTML = '';
+      const sup = el('div', 'drawer-supports');
+      sup.appendChild(el('strong', null, 'Used here to support'));
+      sup.appendChild(document.createElement('br'));
+      sup.appendChild(document.createTextNode(s.supports));
+      content.appendChild(sup);
 
-      var st = document.createElement('span');
-      st.className = 'status' + (c.status === 'UNKNOWN' ? ' status--unknown' : (c.status === 'TOLD' ? ' status--told' : ''));
-      st.textContent = c.status;
-      body.appendChild(st);
+      const used = el('p', 'drawer-used');
+      used.appendChild(el('strong', null, 'Used in: '));
+      used.appendChild(document.createTextNode((s.used_in || []).join(' · ')));
+      content.appendChild(used);
 
-      var q = document.createElement('p'); q.className = 'drawer__claim'; q.textContent = c.claim;
-      body.appendChild(q);
-
-      if (c.scene) body.appendChild(row('Scene', c.scene));
-      if (claims.statuses && claims.statuses[c.status]) body.appendChild(row('How it is held', claims.statuses[c.status]));
-      if (c.sources && c.sources.length) {
-        body.appendChild(row('Rests on', c.sources.map(function (s) { return refs[s] || s; }).join(' · ')));
-      } else {
-        body.appendChild(row('Rests on', 'Nothing external. This is exactly why it is not asserted.'));
+      if (s.url) {
+        const p = el('p');
+        const a = el('a', null, 'open source ↗');
+        a.href = s.url; a.target = '_blank'; a.rel = 'noreferrer';
+        p.appendChild(a);
+        content.appendChild(p);
       }
-      if (c.limit) body.appendChild(row('Limit', c.limit));
 
       drawer.classList.add('open');
-      try { close.focus(); } catch (e) {}
+      drawer.setAttribute('aria-hidden', 'false');
+      try { closeBtn.focus(); } catch (e) {}
+    }));
+  });
+
+  /* ── BIBLIOGRAPHY ────────────────────────────────────────*/
+  safe(() => {
+    const bib = $('#bibliography');
+    if (!bib) return;
+    const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+
+    function render(filter) {
+      const list = (window.SOURCES || []).filter(s => filter === 'all' || (s.tags || []).indexOf(filter) > -1);
+      bib.replaceChildren();
+      list.forEach(s => {
+        const art = el('article', 'bib-item');
+        art.appendChild(el('span', 'bib-id', s.id + ' · ' + s.type));
+        art.appendChild(el('h3', null, s.short));
+
+        const cite = el('p');
+        cite.appendChild(document.createTextNode(s.author + ' (' + s.year + '). '));
+        cite.appendChild(el('em', null, s.title));
+        cite.appendChild(document.createTextNode('.'));
+        art.appendChild(cite);
+
+        const pages = el('p');
+        pages.appendChild(el('strong', null, 'Relevant pages / scope: '));
+        pages.appendChild(document.createTextNode(s.pages));
+        art.appendChild(pages);
+
+        const used = el('p', 'bib-used');
+        used.appendChild(el('strong', null, 'Used in: '));
+        used.appendChild(document.createTextNode((s.used_in || []).join(' · ')));
+        art.appendChild(used);
+
+        if (s.url) {
+          const p = el('p');
+          const a = el('a', null, 'open source ↗');
+          a.href = s.url; a.target = '_blank'; a.rel = 'noreferrer';
+          p.appendChild(a);
+          art.appendChild(p);
+        }
+        bib.appendChild(art);
+      });
+      bib.setAttribute('aria-label', list.length + ' references shown');
     }
 
-    function shut() {
-      drawer.classList.remove('open');
-      if (lastFocus) { try { lastFocus.focus(); } catch (e) {} }
-    }
+    render('all');
+    $$('.filter').forEach(btn => btn.addEventListener('click', () => {
+      $$('.filter').forEach(b => b.classList.toggle('active', b === btn));
+      render(btn.dataset.filter);
+    }));
+  });
 
-    document.addEventListener('click', function (e) {
-      var btn = e.target.closest ? e.target.closest('.cite[data-claim]') : null;
-      if (btn) { e.preventDefault(); open(btn.getAttribute('data-claim'), btn); return; }
-      if (drawer.classList.contains('open') && !drawer.contains(e.target)) shut();
-    });
-    close.addEventListener('click', shut);
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape' && drawer.classList.contains('open')) shut();
-    });
-
-    // normalise the visible marker + accessible name
-    $$('.cite[data-claim]').forEach(function (b) {
-      var id = b.getAttribute('data-claim');
-      b.textContent = id.replace(/^c/, '');
-      var c = byId[id];
-      b.setAttribute('aria-label', 'Source and evidence status' + (c ? ': ' + c.status.toLowerCase() : ''));
-      b.setAttribute('type', 'button');
-    });
-  }
-
-  /* ---------------------------------------------------------
-     BOOT
-     --------------------------------------------------------- */
-  function boot() {
-    safe(initReveal);
-    safe(initNav);
-    safe(initGate);
-    safe(initWait);
-    safe(initPositions);
-    safe(initLadder);
-
-    Promise.all([
-      loadJSON('assets/data/asset-manifest.json', 'manifest'),
-      loadJSON('assets/data/bibliography.json', 'bibliography'),
-      loadJSON('assets/data/claims.json', 'claims'),
-      loadJSON('assets/data/tanzania-regions.geojson', 'geo'),
-      loadJSON('assets/data/coffee-geography.json', 'coffee')
-    ]).then(function (d) {
-      var manifest = d[0], bib = d[1], claims = d[2], geo = d[3], coffee = d[4];
-      MANIFEST = manifest;
-      safe(function () { initAssets(manifest); });
-      safe(function () { initFilm(manifest); });
-      safe(function () { initMap(geo, coffee); });
-      safe(function () { initTimeline(bib); });
-      safe(function () { initStatuses(claims); });
-      safe(function () { initSources(bib); });
-      safe(function () { initDrawer(claims, bib); });
-    });
-  }
-
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', boot);
-  } else { boot(); }
+  /* ── AMBIENT LOOPS ───────────────────────────────────────
+     Short real clips, muted, played only while on screen and
+     never when the reader has asked for reduced motion.      */
+  safe(() => {
+    const loops = $$('video[loop]:not(#fieldFilm)');
+    if (!loops.length || !HAS_IO) return;
+    if (REDUCED) { loops.forEach(v => { v.setAttribute('controls', ''); v.preload = 'metadata'; }); return; }
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      const v = e.target;
+      if (e.isIntersecting) {
+        if (!v.dataset.lit) { v.preload = 'auto'; v.dataset.lit = '1'; }
+        const p = v.play(); if (p && p.catch) p.catch(() => {});
+      } else { v.pause(); }
+    }), { rootMargin: '200px' });
+    loops.forEach(v => io.observe(v));
+  });
 })();
