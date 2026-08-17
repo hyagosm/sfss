@@ -1,0 +1,74 @@
+{
+  "note": "Categorical geography only. No production quantities are encoded. Region fills express category membership, not intensity.",
+  "boundary_provenance": {
+    "source": "geoBoundaries (gbOpen), Tanzania ADM1, simplified; coordinates further generalised for display.",
+    "caveat": "This boundary vintage contains 30 regions and predates the 2016 creation of Songwe Region. Songwe's territory is contained inside the Mbeya polygon here and is therefore rendered with Mbeya, not separately."
+  },
+  "production": {
+    "legend": "Coffee production geography (categorical)",
+    "categories": [
+      {
+        "id": "arabica",
+        "label": "Highland Arabica production geography",
+        "regions": ["Kilimanjaro", "Arusha", "Mbeya", "Ruvuma"],
+        "also_named": ["Songwe"],
+        "also_named_note": "Songwe is named in this category but has no separate polygon in the boundary file; it is drawn within Mbeya."
+      },
+      {
+        "id": "robusta",
+        "label": "Western Robusta production geography",
+        "regions": ["Kagera"]
+      }
+    ],
+    "unmarked_note": "Regions left unmarked are not claimed to be free of coffee. They are simply not part of the categorical geography this map is willing to assert."
+  },
+  "institutional": {
+    "legend": "Sector market geography — auction and institutional zones",
+    "encoding": "Outline and grouping only. Never an intensity value.",
+    "attribution": "Zone composition as identified in the project's Tanzania Coffee Board material.",
+    "zones": [
+      {
+        "id": "moshi",
+        "label": "Moshi",
+        "regions": ["Kilimanjaro", "Arusha", "Manyara", "Tanga"],
+        "node": { "lat": -3.35, "lon": 37.34 }
+      },
+      {
+        "id": "mbozi",
+        "label": "Mbozi",
+        "regions": ["Mbeya", "Katavi"],
+        "also_named": ["Songwe"],
+        "node": { "lat": -9.0, "lon": 32.8 }
+      },
+      {
+        "id": "bukoba",
+        "label": "Bukoba",
+        "regions": ["Kagera", "Mara", "Kigoma", "Mwanza"],
+        "node": { "lat": -1.33, "lon": 31.81 }
+      },
+      {
+        "id": "mbinga",
+        "label": "Mbinga",
+        "regions": ["Iringa", "Njombe", "Ruvuma"],
+        "node": { "lat": -10.94, "lon": 35.02 }
+      }
+    ]
+  },
+  "field_windows": {
+    "legend": "Where the fieldwork actually stood",
+    "disclaimer": "Field window. Illustrative only. Not representative of Arusha or of Tanzania.",
+    "points": [
+      {
+        "id": "arusha-window",
+        "label": "Arusha region",
+        "detail": "Msumbi Coffee · Koffeekat",
+        "lat": -3.37,
+        "lon": 36.68,
+        "precision": "Approximate regional placement. Not a surveyed site location."
+      }
+    ]
+  },
+  "excluded": {
+    "gulu": "Northern Uganda does not appear on this map. The comparative field window there is not part of Tanzania's coffee geography and placing it here would invent a relationship the fieldwork did not observe."
+  }
+}
